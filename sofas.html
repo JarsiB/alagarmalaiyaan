@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alagarmalaiyaan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    /* body { background-color: #f8f9fa; } */
+    .furniture-section { padding: 60px 0; }
+    .furniture-heading {
+      text-align: center; font-size: 2.5rem; font-weight: 700;
+      color: #222; margin-bottom: 20px;
+    }
+    .furniture-heading::after {
+      content: ""; display: block; width: 70px; height: 4px;
+      background-color: #a60000; margin: 10px auto 0; border-radius: 2px;
+    }
+    .furniture-card {
+      background-color: #fff; border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center; transition: all 0.3s ease;
+      text-decoration: none; color: inherit; cursor: pointer;
+      padding: 20px; height: 100%;
+    }
+    .furniture-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    .furniture-image {
+      max-width: 100%; height: 250px; object-fit: contain;
+    }
+    .furniture-title {
+      font-size: 1.1rem; font-weight: 600; color: #333;
+      margin-top: 20px; margin-bottom: 10px;
+    }
+    .rating {
+      color: #f8b400; font-size: 1rem; margin-bottom: 10px;
+    }
+    .furniture-price { font-weight: 700; color: #a60000; font-size: 1.1rem; }
+    .furniture-oldprice {
+      text-decoration: line-through; color: #999;
+      font-size: 1rem; margin-left: 10px;
+    }
+    .sale-banner {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      background: linear-gradient(to bottom right, rgba(255,255,255,0.6), rgba(220, 200, 180, 0.8)), 
+                  url('https://www.pngarts.com/files/7/Modern-Furniture-Transparent-Background-PNG.png') center/cover no-repeat;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+      color: #2d2d2d;
+      padding: 80px 60px;
+    }
+
+    .sale-banner h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #3a2e1f;
+    }
+
+    .sale-banner h4 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #403a35;
+    }
+
+    .sale-banner p {
+      font-size: 1.1rem;
+      color: #5c534c;
+    }
+
+    .btn-shop {
+      background-color: #3a2e1f;
+      color: #fff;
+      padding: 12px 30px;
+      border-radius: 5px;
+      font-weight: 600;
+      border: none;
+      transition: all 0.3s ease;
+    }
+
+    .btn-shop:hover {
+      background-color: #e63946;
+      color: #fff;
+    }
+        .navbar {
+      background-color: #fff;
+    }
+
+       .navbar-brand {
+      font-weight: 700;
+      color: #e63946 !important;
+      font-size: 1.4rem;
+    }
+    .nav-link {
+      font-weight: 600;
+      color: #333 !important;
+    }
+    .nav-link:hover {
+      color: #e63946 !important;
+    }
+
+    /* Dropdown arrow */
+    .dropdown-toggle::after {
+      content: "";
+      border-top: 0.4em solid #e63946;
+      border-right: 0.4em solid transparent;
+      border-left: 0.4em solid transparent;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Dropdown menu base */
+    .dropdown-menu {
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+      display: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      position: absolute;
+    }
+
+    /* Show dropdown on hover (desktop) */
+    @media (min-width: 992px) {
+      .dropdown:hover > .dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        margin-top: 0;
+      }
+    }
+
+    .dropdown-item {
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .dropdown-item:hover {
+      background-color: #e63946;
+      color: #fff;
+    }
+
+    /* Mobile view fixes */
+    @media (max-width: 991px) {
+      .dropdown-menu {
+        position: static;
+        float: none;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        display: none;
+      }
+      .dropdown-menu.show {
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+ <nav class="navbar navbar-expand-lg py-3 sticky-top shadow-sm">
+    <div class="container">
+      <!-- Brand -->
+      <a class="navbar-brand" href="#">ALAGARMALAIYAAN</a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+      <!-- Nav Menu -->
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav mx-auto text-center">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+
+          <!-- Furniture -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="furnitureMenu">Furniture</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="furniture1.html">All Furniture</a></li>
+              <li><a class="dropdown-item" href="sofas.html">Sofa Sets</a></li>
+              <li><a class="dropdown-item" href="wardrobes.html">Wardrobes</a></li>
+              <!-- <li><a class="dropdown-item" href="tables.html">Tables</a></li> -->
+            </ul>
+          </li>
+
+          <!-- Appliances -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="applianceMenu">Appliances</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="appliances.html">All Appliances</a></li>
+              <li><a class="dropdown-item" href="acs.html">Air Conditioners</a></li>
+              <li><a class="dropdown-item" href="refrigerators.html">Refrigerators</a></li>
+              <!-- <li><a class="dropdown-item" href="washingmachines.html">Washing Machines</a></li> -->
+            </ul>
+          </li>
+
+          <li class="nav-item"><a href="acs.html" class="nav-link">ACs</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Cart -->
+        <a href="#" class="text-dark position-relative ms-lg-3 mt-3 mt-lg-0 d-inline-block">
+          <i class="bi bi-cart fs-4"></i>
+          <span
+            id="cartCount"
+            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          >
+            0
+          </span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+
+<div class="container-fluid bg-white">
+   <div class="container my-5">
+    <div class="sale-banner">
+      <h1 style="text-transform: uppercase;">Sofa Collection
+</h1>
+      <h4 class="mt-2">best Sale</h4>
+      <p class="mt-2 mb-4">Up to 50% Off | Limited Time Offer</p>
+      <button class="btn-shop">SHOP NOW</button>
+    </div>
+  </div>
+</div>
+<div class="container-fluid" style="background-color: #f8f9fa;">
+  <section class="furniture-section">
+    <div class="container">
+      <h2 class="furniture-heading">Sofa Collection</h2>
+      <div class="row g-4" id="productList"></div>
+    </div>
+  </section>
+
+  <script>
+    const sofas = [
+      {
+        title: "Classic Leather Sofa – 3 Seater",
+        img: "https://cdn.pixabay.com/photo/2016/09/06/13/39/sofa-1649144_960_720.png",
+        price: "₹24,999",
+        oldPrice: "₹31,999",
+        description: "A premium 3-seater leather sofa for modern living rooms.",
+        rating: 4.5
+      },
+      {
+        title: "L-Shaped Fabric Sofa Set",
+        img: "https://cdn.bestsuppliers.com/seo_products_img/bestcandy/a2eef987d0143644bde004dfa5ced8e9.jpg!/rotate/180",
+        price: "₹39,999",
+        oldPrice: "₹48,999",
+        description: "Spacious L-shaped sofa set with soft fabric cushions.",
+        rating: 4.7
+      },
+      {
+        title: "Modern Velvet Sofa – 2 Seater",
+        img: "https://static.vecteezy.com/system/resources/previews/023/522/872/non_2x/modern-sofa-cutout-free-png.png",
+        price: "₹22,499",
+        oldPrice: "₹27,999",
+        description: "Elegant velvet sofa with gold legs and plush comfort.",
+        rating: 4.2
+      },
+      {
+        title: "Recliner Sofa Chair",
+        img: "https://freepngimg.com/thumb/aquarium/43717-1-recliner-image-free-hd-image.png",
+        price: "₹18,999",
+        oldPrice: "₹24,999",
+        description: "Single-seater recliner for cozy comfort and relaxation.",
+        rating: 4.6
+      }
+    ];
+
+    const productList = document.getElementById("productList");
+
+    sofas.forEach(prod => {
+      const card = document.createElement("div");
+      card.className = "col-md-3 col-sm-6";
+      card.innerHTML = `
+        <div class="furniture-card" onclick="viewProduct(${JSON.stringify(prod).replace(/"/g, '&quot;')})">
+          <img src="${prod.img}" class="furniture-image" alt="${prod.title}">
+          <h5 class="furniture-title">${prod.title}</h5>
+          <div class="rating">
+            ${"★".repeat(Math.floor(prod.rating))}${prod.rating % 1 >= 0.5 ? "½" : ""}${"☆".repeat(5 - Math.ceil(prod.rating))}
+            <span class="text-muted" style="font-size:0.9rem;">(${prod.rating})</span>
+          </div>
+          <div>
+            <span class="furniture-price">${prod.price}</span>
+            <span class="furniture-oldprice">${prod.oldPrice}</span>
+          </div>
+        </div>
+      `;
+      productList.appendChild(card);
+    });
+
+    function viewProduct(prod) {
+      localStorage.setItem("selectedProduct", JSON.stringify(prod));
+      window.location.href = "sofa-details.html";
+    }
+  </script>
+
+  </div>
+    <script>
+    // Mobile dropdown click toggle
+    document.querySelectorAll(".dropdown-toggle").forEach((dropdown) => {
+      dropdown.addEventListener("click", function (e) {
+        if (window.innerWidth <= 991) {
+          e.preventDefault();
+          let menu = this.nextElementSibling;
+          menu.classList.toggle("show");
+        }
+      });
+    });
+  </script>
+   <footer class="py-5" style="background-color: #f8f6f6; font-size: 1.05rem;">
+  <div class="container">
+    <div class="row gy-4">
+      <!-- About Section -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">
+            <span style="color: #e63946;"> ALAGARMALAIYAAN</span>
+        </h5>
+        <p class="text-muted mb-0" style="line-height: 1.7;">
+          Premium home furniture, wardrobes, and appliances designed for modern living and ultimate comfort.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Quick Links</h5>
+        <ul class="list-unstyled" style="line-height: 2;">
+          <li><a href="#" class="text-decoration-none text-dark">Home</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Furniture</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Sofa Sets</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Wardrobes</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Appliances</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">ACs</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Support</h5>
+        <ul class="list-unstyled" style="line-height: 2;">
+          <li><a href="#" class="text-decoration-none text-dark">Shipping</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Returns</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Warranty</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Contact</h5>
+        <p class="mb-1 text-muted" style="font-size: 1rem;">Email: www.alagarmalaiyaan.com</p>
+        <div>
+          <a href="#" class="text-dark me-3 fs-4"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-dark me-3 fs-4"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-dark fs-4"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4" />
+    <p class="text-center text-muted mb-0" style="font-size: 0.95rem;">
+      © 2025 ALAGARMALAIYAAN . All rights reserved.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>

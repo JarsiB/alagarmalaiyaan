@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <title>Alagarmalaiyaan</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+<link rel="stylesheet" href="style.css">
+    <style>
+      :root {
+        --blue: #5ac8fa;
+        --pink: #ff6fa1;
+        --text-dark: #333;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #f8fcff;
+      }
+  /* Navbar base */
+    .navbar {
+      background-color: #fff;
+    }
+
+       .navbar-brand {
+      font-weight: 700;
+      color: #e63946 !important;
+      font-size: 1.4rem;
+    }
+    .nav-link {
+      font-weight: 600;
+      color: #333 !important;
+    }
+    .nav-link:hover {
+      color: #e63946 !important;
+    }
+
+    /* Dropdown arrow */
+    .dropdown-toggle::after {
+      content: "";
+      border-top: 0.4em solid #e63946;
+      border-right: 0.4em solid transparent;
+      border-left: 0.4em solid transparent;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    /* Dropdown menu base */
+    .dropdown-menu {
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+      display: none;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+      position: absolute;
+    }
+
+    /* Show dropdown on hover (desktop) */
+    @media (min-width: 992px) {
+      .dropdown:hover > .dropdown-menu {
+        display: block;
+        opacity: 1;
+        visibility: visible;
+        margin-top: 0;
+      }
+    }
+
+    .dropdown-item {
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .dropdown-item:hover {
+      background-color: #e63946;
+      color: #fff;
+    }
+
+    /* Mobile view fixes */
+    @media (max-width: 991px) {
+      .dropdown-menu {
+        position: static;
+        float: none;
+        box-shadow: none;
+        opacity: 1;
+        visibility: visible;
+        display: none;
+      }
+      .dropdown-menu.show {
+        display: block !important;
+      }
+    }
+
+      /* Carousel */
+      /* Carousel */
+      .carousel-item img {
+        height: 500px;
+        object-fit: cover;
+        filter: brightness(70%);
+      }
+
+      .carousel-caption {
+        top: 50%;
+        transform: translateY(-50%);
+        bottom: initial;
+      }
+
+      .carousel-caption h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+      }
+
+      .carousel-caption a {
+        background-color: var(--blue);
+        border: none;
+        padding: 10px 25px;
+        color: #fff;
+        border-radius: 5px;
+        text-decoration: none;
+      }
+
+      .carousel-caption a:hover {
+        background-color: var(--pink);
+      }
+
+      /* About */
+      .about {
+        padding: 60px 0;
+      }
+      .about h2 {
+        color: black;
+        font-weight: 700;
+      }
+      .about .icon {
+        font-size: 2rem;
+        color: var(--pink);
+      }
+
+      /* Category */
+      .category img {
+        border-radius: 15px;
+        transition: transform 0.3s ease;
+        width: 100%;
+        height: 320px;
+        object-fit: cover;
+      }
+      .category img:hover {
+        transform: scale(1.05);
+      }
+      .explore-btn {
+        background-color: var(--blue);
+        color: white;
+        border: none;
+      }
+      .explore-btn:hover {
+        background-color: var(--pink);
+      }
+
+      /* Cards */
+      .card img {
+        height: 250px;
+        object-fit: cover;
+      }
+      .card .btn {
+        background-color: var(--pink);
+        border: none;
+        color: white;
+      }
+      .card .btn:hover {
+        background-color: var(--blue);
+      }
+
+      /* Traditional Section */
+      .traditional {
+        background-color: #eaf7ff;
+        padding: 60px 0;
+      }
+      .traditional h4 {
+        color: var(--pink);
+        font-weight: 700;
+      }
+
+      /* Why Shop With Us */
+      .why {
+        padding: 60px 0;
+        background-color: #fff0f6;
+        border-radius: 10px;
+      }
+      .why i {
+        font-size: 2rem;
+        color: var(--blue);
+      }
+
+      /* Newsletter */
+      .bg-light {
+        background-color: #f9faff !important;
+      }
+
+      /* Footer */
+      footer {
+        background: #111;
+        color: #ccc;
+        padding: 40px 0;
+        font-size: 0.9rem;
+      }
+      footer a {
+        color: #ccc;
+        text-decoration: none;
+      }
+      footer a:hover {
+        color: var(--blue);
+      }
+      
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+ <nav class="navbar navbar-expand-lg py-3 sticky-top shadow-sm">
+    <div class="container">
+      <!-- Brand -->
+      <a class="navbar-brand" href="#">ALAGARMALAIYAAN</a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+      <!-- Nav Menu -->
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav mx-auto text-center">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+
+          <!-- Furniture -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="furnitureMenu">Furniture</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="furniture1.html">All Furniture</a></li>
+              <li><a class="dropdown-item" href="sofas.html">Sofa Sets</a></li>
+              <li><a class="dropdown-item" href="wardrobes.html">Wardrobes</a></li>
+              <!-- <li><a class="dropdown-item" href="tables.html">Tables</a></li> -->
+            </ul>
+          </li>
+
+          <!-- Appliances -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="applianceMenu">Appliances</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="appliances.html">All Appliances</a></li>
+              <li><a class="dropdown-item" href="acs.html">Air Conditioners</a></li>
+              <li><a class="dropdown-item" href="refrigerators.html">Refrigerators</a></li>
+              <!-- <li><a class="dropdown-item" href="washingmachines.html">Washing Machines</a></li> -->
+            </ul>
+          </li>
+
+          <li class="nav-item"><a href="acs.html" class="nav-link">ACs</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Cart -->
+        <a href="#" class="text-dark position-relative ms-lg-3 mt-3 mt-lg-0 d-inline-block">
+          <i class="bi bi-cart fs-4"></i>
+          <span
+            id="cartCount"
+            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          >
+            0
+          </span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+
+
+
+    <!-- Carousel -->
+   <!-- Hero Carousel -->
+<div
+  id="heroCarousel"
+  class="carousel slide carousel-fade"
+  data-bs-ride="carousel"
+  data-bs-interval="3500"
+>
+  <div class="carousel-inner">
+
+    <!-- 🪑 Furniture -->
+    <div class="carousel-item active">
+      <img
+        src="https://images.woodenstreet.de/image/data/wardrobes-mdf/celestin-4-door-wardrobe-with-dresser/exotic-teak-finish/1.jpg"
+        class="d-block w-100"
+        alt="Furniture"
+      />
+      <div class="carousel-caption">
+        <h2>Elegant Furniture for Every Home</h2>
+        <p>Modern & Traditional Designs to Match Your Style</p>
+        <a href="#" class="btn btn-danger" style="background-color:#e63946;border:none;">Explore Furniture</a>
+      </div>
+    </div>
+
+    <!-- 🛋️ Sofa Sets -->
+    <div class="carousel-item">
+      <img
+        src="http://www.hdwallpaperspulse.com/wp-content/uploads/2017/10/09/white-sofa-hd-image.jpg"
+        class="d-block w-100"
+        alt="Sofa Sets"
+      />
+      <div class="carousel-caption">
+        <h2>Luxury Sofa Sets</h2>
+        <p>Comfortable & Stylish Sofas for Your Living Room</p>
+        <a href="#" class="btn btn-danger" style="background-color:#e63946;border:none;">Shop Sofas</a>
+      </div>
+    </div>
+
+    <!-- 🚪 Wardrobes -->
+    <div class="carousel-item">
+      <img
+        src="https://images.woodenstreet.de/image/data/wardrobes-mdf/zyra-4-door-wardrobe-without-mirror-gothic-grey-classic-oak-finish/1.jpg"
+        class="d-block w-100"
+        alt="Wardrobes"
+      />
+      <div class="carousel-caption">
+        <h2>Stylish Wardrobes</h2>
+        <p>Spacious Storage Solutions with Elegant Finishes</p>
+        <a href="#" class="btn btn-danger" style="background-color:#e63946;border:none;">View Wardrobes</a>
+      </div>
+    </div>
+
+    <!-- ⚙️ Appliances -->
+    <div class="carousel-item">
+      <img
+        src="https://i02.appmifile.com/mi-com-product/fly-birds/pc/xiaomi-tv-p1e-32/1ff572034ad7de7a468df83112d0445e.jpg"
+        class="d-block w-100"
+        alt="Appliances"
+      />
+      <div class="carousel-caption">
+        <h2>Smart Home Appliances</h2>
+        <p>Refrigerators, Washing Machines & More</p>
+        <a href="#" class="btn btn-danger" style="background-color:#e63946;border:none;">Shop Appliances</a>
+      </div>
+    </div>
+
+    <!-- ❄️ Air Conditioners -->
+    <div class="carousel-item">
+      <img
+        src="https://img.freepik.com/premium-photo/air-conditioner-hd-8k-wallpaper-stock-photographic-image_915071-27097.jpg"
+        class="d-block w-100"
+        alt="Air Conditioner"
+      />
+      <div class="carousel-caption">
+        <h2>Cool Comfort for Every Room</h2>
+        <p>Split & Window ACs at Best Prices</p>
+        <a href="#" class="btn btn-danger" style="background-color:#e63946;border:none;">Shop ACs</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button
+    class="carousel-control-prev"
+    type="button"
+    data-bs-target="#heroCarousel"
+    data-bs-slide="prev"
+  >
+    <span class="carousel-control-prev-icon" aria-hidden="true" style="filter: invert(1)"></span>
+    <span class="visually-hidden">Previous</span>
+  </button>
+  <button
+    class="carousel-control-next"
+    type="button"
+    data-bs-target="#heroCarousel"
+    data-bs-slide="next"
+  >
+    <span class="carousel-control-next-icon" aria-hidden="true" style="filter: invert(1)"></span>
+    <span class="visually-hidden">Next</span>
+  </button>
+</div>
+
+
+
+    <!-- About -->
+    <!-- About -->
+
+  <div class="container-fluid bg-white">
+  <section class="about container py-5 bg-white">
+    <div class="row align-items-center">
+      <!-- Left: Text content -->
+      <div class="col-md-6">
+        <h5 style="color: #0b4864; font-weight: bold">About Us</h5>
+        <h2>
+          Delivering
+          <span style="color: rgb(214, 18, 80)">Style, Comfort & Quality</span>
+        </h2>
+        <p
+          class="text-muted mt-3"
+          style="font-size: 1.1rem; line-height: 1.8"
+        >
+          Welcome to <strong>Alagarmalaiyaan Furn World</strong> — your one-stop
+          destination for elegant <strong>furniture, sofa sets, wardrobes, home
+          appliances,</strong> and premium <strong>air conditioners.</strong>
+          We’re dedicated to enhancing your lifestyle with comfort, durability,
+          and modern design — all under one roof.
+        </p>
+
+        <!-- Features Section -->
+        <section class="container my-4 px-0">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <div class="p-3 rounded d-flex align-items-start">
+                <i class="bi bi-lamp" style="font-size: 2rem; color: rgb(214, 18, 80)"></i>
+                <div class="ms-3">
+                  <h6 class="fw-bold mb-1" style="color: #000;">Elegant Designs</h6>
+                  <p class="text-muted mb-0" style="font-size: 0.9rem;">Beautifully crafted furniture to match every interior.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="p-3 rounded d-flex align-items-start">
+                <i class="bi bi-tools" style="font-size: 2rem; color: rgb(214, 18, 80)"></i>
+                <div class="ms-3">
+                  <h6 class="fw-bold mb-1" style="color: #000;">Durable Build</h6>
+                  <p class="text-muted mb-0" style="font-size: 0.9rem;">High-quality materials built to last for years.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="p-3 rounded d-flex align-items-start">
+                <i class="bi bi-truck" style="font-size: 2rem; color: rgb(214, 18, 80)"></i>
+                <div class="ms-3">
+                  <h6 class="fw-bold mb-1" style="color: #000;">Quick Delivery</h6>
+                  <p class="text-muted mb-0" style="font-size: 0.9rem;">Fast and safe doorstep delivery for all orders.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="p-3 rounded d-flex align-items-start">
+                <i class="bi bi-shield-check" style="font-size: 2rem; color: rgb(214, 18, 80)"></i>
+                <div class="ms-3">
+                  <h6 class="fw-bold mb-1" style="color: #000;">Trusted Quality</h6>
+                  <p class="text-muted mb-0" style="font-size: 0.9rem;">Warranty and assurance on every product we sell.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right: Image -->
+      <div class="col-md-6 text-center">
+        <img
+          src="https://clipart.info/images/ccovers/1496091487sofa-hd-furniture-png-transparent.png"
+          alt="About Alagarmalaiyaan Furn World"
+          class="img-fluid"
+          style="border-radius: 15px"
+        />
+      </div>
+    </div>
+  </section>
+</div>
+
+
+<!--  -->
+  <section class="furniture-section">
+    <div class="furniture-container">
+      <h2 class="furniture-heading">Categories</h2>
+      <div class="furniture-grid">
+
+        <!-- Card 1 -->
+        <a href="product.html" class="furniture-card" onclick='storeProduct(
+          "Classic Leather Sofa – 3 Seater",
+          "https://cdn.pixabay.com/photo/2016/09/06/13/39/sofa-1649144_960_720.png",
+          "₹24999",
+          "₹31999",
+          "A premium 3-seater classic leather sofa for your living room."
+        )'>
+          <img src="https://cdn.pixabay.com/photo/2016/09/06/13/39/sofa-1649144_960_720.png" alt="Classic Leather Sofa" class="furniture-image">
+          <h5 class="furniture-title">Classic Leather Sofa – 3 Seater</h5>
+          <div class="furniture-price-box">
+            <span class="furniture-price">₹24999</span>
+            <span class="furniture-oldprice">₹31999</span>
+          </div>
+        </a>
+
+        <!-- Card 2 -->
+        <a href="product.html" class="furniture-card" onclick='storeProduct(
+          "King Size Wooden Bed with Storage",
+          "https://m.media-amazon.com/images/I/71visXAcUGL.jpg",
+          "₹34999",
+          "₹42999",
+          "A king size wooden bed with storage drawers for convenience."
+        )'>
+          <img src="https://m.media-amazon.com/images/I/71visXAcUGL.jpg" alt="King Size Wooden Bed" class="furniture-image">
+          <h5 class="furniture-title">King Size Wooden Bed with Storage</h5>
+          <div class="furniture-price-box">
+            <span class="furniture-price">₹34999</span>
+            <span class="furniture-oldprice">₹42999</span>
+          </div>
+        </a>
+
+        <!-- Card 3 -->
+        <a href="product.html" class="furniture-card" onclick='storeProduct(
+          "Sliding Door Cupboard with Hanging Space",
+          "https://amaltasfurniture.com/storage/product_images/DbQ2OCzulikzycEMnjhPZH3FQhxQZ71rVx7HJpvX.jpg",
+          "₹9990",
+          "₹12000",
+          "Sliding door cupboard with hanging space and shelves."
+        )'>
+          <img src="https://amaltasfurniture.com/storage/product_images/DbQ2OCzulikzycEMnjhPZH3FQhxQZ71rVx7HJpvX.jpg" alt="Sliding Door Cupboard" class="furniture-image">
+          <h5 class="furniture-title">Sliding Door Cupboard with Hanging Space</h5>
+          <div class="furniture-price-box">
+            <span class="furniture-price">₹9990</span>
+            <span class="furniture-oldprice">₹12000</span>
+          </div>
+        </a>
+
+        <!-- Card 4 -->
+        <a href="product.html" class="furniture-card" onclick='storeProduct(
+          "Split Air Conditioner – 1.5 Ton, 5 Star",
+          "https://img-prd-pim.poorvika.com/product/blue-star-1-5-ton-2-star-fixed-speed-split-ac-fb218dnu-front-view.png",
+          "₹35999",
+          "₹42999",
+          "Energy efficient 1.5 Ton Split Air Conditioner with 5-star rating."
+        )'>
+          <img src="https://img-prd-pim.poorvika.com/product/blue-star-1-5-ton-2-star-fixed-speed-split-ac-fb218dnu-front-view.png" alt="Split Air Conditioner" class="furniture-image">
+          <h5 class="furniture-title">Split Air Conditioner – 1.5 Ton, 5 Star</h5>
+          <div class="furniture-price-box">
+            <span class="furniture-price">₹35999</span>
+            <span class="furniture-oldprice">₹42999</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+    <!-- Categories -->
+
+ 
+    <!-- New Arrivals -->
+     <div class="container-fluid bg-white">
+<section class="container py-5">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="fw-bold" style="color: black">New Arrivals</h4>
+    <!-- <a href="#" style="color: var(--blue)">View All</a> -->
+  </div>
+  <div class="row g-4">
+    <div class="col-md-3">
+      <div class="card text-start shadow-sm" >
+        <img
+          src="https://www.pngall.com/wp-content/uploads/11/Wooden-Furniture-PNG-Photos.png"
+          alt="Furniture Set"
+        />
+        <div class="card-body">
+          <h6>Modern Wooden Furniture Set</h6>
+          <p style="color: var(--pink)" class="fw-bold">₹18,999</p>
+          <a href="product1.html?id=1" class="btn btn-sm" style="background-color: rgb(214, 18, 80); color: white;">
+            View Details
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-start shadow-sm">
+        <img
+          src="https://www.freepnglogos.com/uploads/sofa-png/cooper-sofa-furniture-png-background-13.png"
+          alt="Sofa Set"
+        />
+        <div class="card-body">
+          <h6>Luxury Fabric Sofa Set (3+2+1)</h6>
+          <p style="color: var(--pink)" class="fw-bold">₹45,499</p>
+          <a href="product1.html?id=2" class="btn btn-sm" style="background-color: rgb(214, 18, 80); color: white;">
+            View Details
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-start shadow-sm">
+        <img
+          src="https://www.pngall.com/wp-content/uploads/12/Wardrobe-Furniture-PNG-HD-Image.png"
+          alt="Wardrobe"
+        />
+        <div class="card-body">
+          <h6>Premium Sliding Door Wardrobe</h6>
+          <p style="color: var(--pink)" class="fw-bold">₹24,999</p>
+          <a href="product1.html?id=3" class="btn btn-sm" style="background-color: rgb(214, 18, 80); color: white;">
+            View Details
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="card text-start shadow-sm">
+        <img
+          src="https://shandaarbuy.pk/cdn/shop/files/SmartCrystel_6ed8358b-df9e-4541-a172-704203acc672.png?v=1709904730"
+          alt="AC"
+        />
+        <div class="card-body">
+          <h6> Split AC 1.5 Ton (Smart)</h6>
+          <p style="color: var(--pink)" class="fw-bold">₹35,999</p>
+          <a href="product1.html?id=4" class="btn btn-sm" style="background-color: rgb(214, 18, 80); color: white;">
+            View Details
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+
+    <!-- Why Shop With Us -->
+    <!-- <section class="why container text-center">
+      <h4 class="fw-bold mb-4" style="color: var(--blue)">Why Shop With Us</h4>
+      <div class="row">
+        <div class="col-md-4">
+          <i class="bi bi-truck"></i>
+          <h6>Free Delivery</h6>
+        </div>
+        <div class="col-md-4">
+          <i class="bi bi-shield-check"></i>
+          <h6>Quality Guarantee</h6>
+        </div>
+        <div class="col-md-4">
+          <i class="bi bi-arrow-repeat"></i>
+          <h6>Easy Returns</h6>
+        </div>
+      </div>
+    </section> -->
+
+    <!-- Newsletter -->
+  <div class="container my-5">
+    <div class="subscribe-card mx-auto" style="max-width: 700px;">
+      <div class="subscribe-content">
+        <h2>Get Exclusive Offers On Your Email</h2>
+        <p>Subscribe to our newsletter and stay updated</p>
+        <form class="d-flex justify-content-center flex-wrap gap-2">
+          <input type="email" class="form-control subscribe-input w-75 w-md-50" placeholder="Your Email id" required>
+          <button type="submit" class="subscribe-btn">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+    <!-- Footer -->
+ <footer class="py-5" style="background-color: #f8f6f6; font-size: 1.05rem;">
+  <div class="container">
+    <div class="row gy-4">
+      <!-- About Section -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">
+            <span style="color: #e63946;"> ALAGARMALAIYAAN</span>
+        </h5>
+        <p class="text-muted mb-0" style="line-height: 1.7;">
+          Premium home furniture, wardrobes, and appliances designed for modern living and ultimate comfort.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Quick Links</h5>
+        <ul class="list-unstyled" style="line-height: 2;">
+          <li><a href="#" class="text-decoration-none text-dark">Home</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Furniture</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Sofa Sets</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Wardrobes</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Appliances</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">ACs</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Support</h5>
+        <ul class="list-unstyled" style="line-height: 2;">
+          <li><a href="#" class="text-decoration-none text-dark">Shipping</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Returns</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Warranty</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Contact</h5>
+        <p class="mb-1 text-muted" style="font-size: 1rem;">Email: www.alagarmalaiyaan.com</p>
+        <div>
+          <a href="#" class="text-dark me-3 fs-4"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-dark me-3 fs-4"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-dark fs-4"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4" />
+    <p class="text-center text-muted mb-0" style="font-size: 0.95rem;">
+      © 2025 ALAGARMALAIYAAN . All rights reserved.
+    </p>
+  </div>
+</footer>
+
+
+
+    <script>
+    function storeProduct(title, img, price, oldPrice, description){
+      const product = { title, img, price, oldPrice, description };
+      localStorage.setItem("selectedProduct", JSON.stringify(product));
+    }
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Mobile dropdown click toggle
+    document.querySelectorAll(".dropdown-toggle").forEach((dropdown) => {
+      dropdown.addEventListener("click", function (e) {
+        if (window.innerWidth <= 991) {
+          e.preventDefault();
+          let menu = this.nextElementSibling;
+          menu.classList.toggle("show");
+        }
+      });
+    });
+  </script>
+  </body>
+</html>

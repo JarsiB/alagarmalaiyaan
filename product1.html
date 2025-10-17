@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alagarmalaiyaan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+<link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+    .btn {
+      background-color: rgb(214, 18, 80);
+      color: white;
+      border: none;
+    }
+    .btn:hover {
+      background-color: rgb(180, 15, 65) !important;
+      color: #fff;
+    }
+    img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .rating i {
+      color: gold;
+      margin-right: 3px;
+    }
+    .quantity-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .quantity-control button {
+      background-color: #ddd;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+     img.product-main {
+    width: 100%;
+    max-height: 350px; /* reduced height */
+    object-fit: contain; /* maintain aspect ratio */
+    border-radius: 6px;
+  }
+  </style>
+</head>
+<body>
+ <nav class="navbar navbar-expand-lg py-3 sticky-top shadow-sm">
+    <div class="container">
+      <!-- Brand -->
+      <a class="navbar-brand" href="#">ALAGARMALAIYAAN</a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+      <!-- Nav Menu -->
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav mx-auto text-center">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+
+          <!-- Furniture -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="furnitureMenu">Furniture</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="furniture1.html">All Furniture</a></li>
+              <li><a class="dropdown-item" href="sofas.html">Sofa Sets</a></li>
+              <li><a class="dropdown-item" href="wardrobes.html">Wardrobes</a></li>
+              <!-- <li><a class="dropdown-item" href="tables.html">Tables</a></li> -->
+            </ul>
+          </li>
+
+          <!-- Appliances -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="applianceMenu">Appliances</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="appliances.html">All Appliances</a></li>
+              <li><a class="dropdown-item" href="acs.html">Air Conditioners</a></li>
+              <li><a class="dropdown-item" href="refrigerators.html">Refrigerators</a></li>
+              <!-- <li><a class="dropdown-item" href="washingmachines.html">Washing Machines</a></li> -->
+            </ul>
+          </li>
+
+          <li class="nav-item"><a href="acs.html" class="nav-link">ACs</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Cart -->
+        <a href="#" class="text-dark position-relative ms-lg-3 mt-3 mt-lg-0 d-inline-block">
+          <i class="bi bi-cart fs-4"></i>
+          <span
+            id="cartCount"
+            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          >
+            0
+          </span>
+        </a>
+      </div>
+    </div>
+  </nav>
+  <div class="container py-5">
+    <!-- Product Details -->
+    <div class="row align-items-center" id="productDetails">
+      <!-- JS will show current product here -->
+    </div>
+
+    <!-- Related Products -->
+    <hr class="my-5">
+    <h4 class="fw-bold mb-4">Related Products</h4>
+    <div class="row g-4" id="relatedProducts">
+      <!-- JS will show related products here -->
+    </div>
+  </div>
+
+<script>
+const products = [
+  { id: 1, name: "Modern Wooden Furniture Set", price: "₹18,999", rating: 4.5, image: "https://www.pngall.com/wp-content/uploads/11/Wooden-Furniture-PNG-Photos.png", desc: "Elegant wooden furniture crafted from premium oak wood." },
+  { id: 2, name: "Luxury Fabric Sofa Set", price: "₹45,499", rating: 4.8, image: "https://www.freepnglogos.com/uploads/sofa-png/cooper-sofa-furniture-png-background-13.png", desc: "A plush 3-seater luxury sofa made with fine fabric." },
+  { id: 3, name: "Premium Sliding Door Wardrobe", price: "₹24,999", rating: 4.2, image: "https://www.pngall.com/wp-content/uploads/12/Wardrobe-Furniture-PNG-HD-Image.png", desc: "Spacious sliding door wardrobe with plenty of storage." },
+  { id: 4, name: "CoolAura Split AC 1.5 Ton", price: "₹35,999", rating: 4.7, image: "https://shandaarbuy.pk/cdn/shop/files/SmartCrystel_6ed8358b-df9e-4541-a172-704203acc672.png?v=1709904730", desc: "Energy-efficient 1.5 Ton Split AC for all seasons." },
+  { id: 5, name: "FrostFree Double Door Refrigerator", price: "₹29,499", rating: 4.3, image: "https://www.pngmart.com/files/21/Double-Door-Fridge-PNG-Image.png", desc: "Spacious refrigerator with frost-free technology." },
+  { id: 6, name: "6-Seater Wooden Dining Table", price: "₹34,999", rating: 4.6, image: "https://www.pngall.com/wp-content/uploads/11/Wooden-Furniture-Chair-PNG-Image.png", desc: "Beautiful 6-seater wooden dining table." },
+  { id: 7, name: "Front Load Washing Machine", price: "₹27,999", rating: 4.4, image: "https://pngimg.com/d/washing_machine_PNG15589.png", desc: "Efficient front-load washing machine with multiple modes." }
+];
+
+// Get product ID from URL
+const params = new URLSearchParams(window.location.search);
+const productId = parseInt(params.get("id")) || 1;
+const currentProduct = products.find(p => p.id === productId) || products[0];
+
+// Function to show stars
+function showRating(rating) {
+  const fullStars = Math.floor(rating);
+  const halfStar = rating % 1 >= 0.5;
+  let stars = "";
+  for (let i = 0; i < fullStars; i++) stars += '<i class="fa-solid fa-star"></i>';
+  if (halfStar) stars += '<i class="fa-solid fa-star-half-stroke"></i>';
+  for (let i = fullStars + (halfStar ? 1 : 0); i < 5; i++) stars += '<i class="fa-regular fa-star"></i>';
+  return stars;
+}
+
+// Display main product
+function showProduct() {
+  document.getElementById("productDetails").innerHTML = `
+    <div class="col-md-6 mb-4 mb-md-0">
+      <img src="${currentProduct.image}" class="img-fluid  product-main" alt="${currentProduct.name}">
+    </div>
+    <div class="col-md-6">
+      <h2 class="fw-bold">${currentProduct.name}</h2>
+      <div class="rating mb-2">${showRating(currentProduct.rating)}</div>
+      <p class="text-muted">${currentProduct.desc}</p>
+      <h4 style="color: rgb(214, 18, 80)">${currentProduct.price}</h4>
+      <div class="quantity-control my-3">
+        <button onclick="changeQty(-1)">-</button>
+        <span id="qty">1</span>
+        <button onclick="changeQty(1)">+</button>
+      </div>
+      <div>
+        <button class="btn me-2">Add to Cart</button>
+        <button class="btn">Book Now</button>
+      </div>
+    </div>
+  `;
+}
+
+
+// Quantity control
+let quantity = 1;
+function changeQty(num) {
+  quantity = Math.max(1, quantity + num);
+  document.getElementById("qty").textContent = quantity;
+}
+
+// Show all other products in rows of 4
+function showOtherProducts() {
+  const related = products.filter(p => p.id !== currentProduct.id);
+  const container = document.getElementById("relatedProducts");
+  container.innerHTML = "";
+  related.forEach((p, i) => {
+    const col = document.createElement("div");
+    col.className = "col-md-3 mb-4";
+    col.innerHTML = `
+      <div class="card h-100 shadow-sm">
+        <img src="${p.image}" class="card-img-top" alt="${p.name}">
+        <div class="card-body">
+          <h6>${p.name}</h6>
+          <div class="rating mb-1">${showRating(p.rating)}</div>
+          <p class="fw-bold" style="color: rgb(214, 18, 80);">${p.price}</p>
+          <a href="product1.html?id=${p.id}" class="btn btn-sm">View Details</a>
+        </div>
+      </div>
+    `;
+    container.appendChild(col);
+  });
+}
+
+showProduct();
+showOtherProducts();
+</script>
+
+ <footer class="py-5" style="background-color: #f8f6f6; font-size: 1.05rem;">
+  <div class="container">
+    <div class="row gy-4">
+      <!-- About Section -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">
+            <span style="color: #e63946;"> ALAGARMALAIYAAN</span>
+        </h5>
+        <p class="text-muted mb-0" style="line-height: 1.7;">
+          Premium home furniture, wardrobes, and appliances designed for modern living and ultimate comfort.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Quick Links</h5>
+        <ul class="list-unstyled" style="line-height: 2;">
+          <li><a href="#" class="text-decoration-none text-dark">Home</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Furniture</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Sofa Sets</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Wardrobes</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Appliances</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">ACs</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Support</h5>
+        <ul class="list-unstyled" style="line-height: 2;">
+          <li><a href="#" class="text-decoration-none text-dark">Shipping</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Returns</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Warranty</a></li>
+          <li><a href="#" class="text-decoration-none text-dark">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Contact</h5>
+        <p class="mb-1 text-muted" style="font-size: 1rem;">Email: www.alagarmalaiyaan.com</p>
+        <div>
+          <a href="#" class="text-dark me-3 fs-4"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-dark me-3 fs-4"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-dark fs-4"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4" />
+    <p class="text-center text-muted mb-0" style="font-size: 0.95rem;">
+      © 2025 ALAGARMALAIYAAN . All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</body>
+</html>
