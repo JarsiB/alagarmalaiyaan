@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alagarmalaiyaan</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <script
+      src="https://kit.fontawesome.com/a2e0e6d4f3.js"
+      crossorigin="anonymous"
+    ></script>
+    <style>
+      body {
+        /* background-color: #f8f9fa;  */
+      }
+      .product-section {
+        padding: 60px 0;
+      }
+      .product-img {
+        width: 100%;
+        max-height: 450px; /* ✅ Set max height */
+        object-fit: contain; /* ✅ Keeps the image fully visible */
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+      .product-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 20px;
+      }
+      .product-price {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: #a60000;
+      }
+      .product-oldprice {
+        text-decoration: line-through;
+        color: #777;
+        font-size: 1.1rem;
+        margin-left: 10px;
+      }
+      .btn-cart,
+      .btn-buy {
+        padding: 12px 20px;
+        border-radius: 8px;
+        border: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        width: 48%;
+      }
+      .btn-cart {
+        background-color: #222;
+        color: #fff;
+      }
+      .btn-buy {
+        background-color: #a60000;
+        color: #fff;
+      }
+      .btn-cart:hover {
+        background-color: #444;
+      }
+      .btn-buy:hover {
+        background-color: #880000;
+      }
+
+      /* Related Products Section */
+      .related-section {
+        padding: 50px 0;
+        background-color: #fff;
+      }
+      .related-title {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 40px;
+      }
+      .related-grid {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 25px;
+      }
+      .related-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        width: 300px;
+        padding: 20px;
+        text-align: center;
+        transition: 0.3s;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+      }
+      .related-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+      .related-image {
+        max-width: 100%;
+        height: 200px;
+        object-fit: contain;
+      }
+      .related-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-top: 15px;
+      }
+      .related-price {
+        font-weight: 700;
+        color: #a60000;
+        font-size: 1.1rem;
+      }
+      .related-oldprice {
+        text-decoration: line-through;
+        color: #999;
+        font-size: 0.9rem;
+        margin-left: 8px;
+      }
+
+      .quantity-number {
+        font-weight: 600;
+        font-size: 1.2rem;
+      }
+      .quantity-box {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 20px;
+      }
+      .quantity-btn {
+        color: #333;
+        border: none;
+        width: 36px;
+        height: 36px;
+        border-radius: 6px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+
+  <body>
+ <nav class="navbar navbar-expand-lg py-3 sticky-top shadow-sm">
+    <div class="container">
+      <!-- Brand -->
+      <a class="navbar-brand" href="#">ALAGARMALAIYAAN</a>
+
+      <!-- Toggler -->
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+        <i class="bi bi-list fs-2"></i>
+      </button>
+
+      <!-- Nav Menu -->
+      <div class="collapse navbar-collapse" id="navmenu">
+        <ul class="navbar-nav mx-auto text-center">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+
+          <!-- Furniture -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="furnitureMenu">Furniture</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="furniture1.html">All Furniture</a></li>
+              <li><a class="dropdown-item" href="sofas.html">Sofa Sets</a></li>
+              <li><a class="dropdown-item" href="wardrobes.html">Wardrobes</a></li>
+              <!-- <li><a class="dropdown-item" href="tables.html">Tables</a></li> -->
+            </ul>
+          </li>
+
+          <!-- Appliances -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="applianceMenu">Appliances</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="appliances.html">All Appliances</a></li>
+              <li><a class="dropdown-item" href="acs.html">Air Conditioners</a></li>
+              <li><a class="dropdown-item" href="refrigerators.html">Refrigerators</a></li>
+              <!-- <li><a class="dropdown-item" href="washingmachines.html">Washing Machines</a></li> -->
+            </ul>
+          </li>
+
+          <li class="nav-item"><a href="acs.html" class="nav-link">ACs</a></li>
+
+           <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="furnitureMenu">TV</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="vc-tv.html">VU</a></li>
+              <li><a class="dropdown-item" href="tcl.html">TCL</a></li>
+              <li><a class="dropdown-item" href="LG.html">LG</a></li>
+              <li><a class="dropdown-item" href="samsung.html">Samsung</a></li>
+               <li>
+                  <a class="dropdown-item" href="mi-tv.html">MI</a>
+                </li>
+              <!-- <li><a class="dropdown-item" href="tables.html">Tables</a></li> -->
+            </ul>
+          </li>
+                    
+
+          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
+        </ul>
+
+        <!-- Cart -->
+        <a href="#" class="text-dark position-relative ms-lg-3 mt-3 mt-lg-0 d-inline-block">
+          <i class="bi bi-cart fs-4"></i>
+          <span
+            id="cartCount"
+            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          >
+            0
+          </span>
+        </a>
+      </div>
+    </div>
+  </nav>
+    <!-- Product Details -->
+    <section class="product-section">
+      <div class="container">
+        <div class="row align-items-center gy-4" id="productDetails"></div>
+      </div>
+    </section>
+
+    <!-- Related Products -->
+    <section class="related-section">
+      <div class="container">
+        <h2 class="related-title">Other Products You May Like</h2>
+        <div class="related-grid" id="relatedProducts"></div>
+      </div>
+    </section>
+
+    <script>
+      // Same products as before (include rating in each)
+const products = [
+  {
+    title: "TCL-3254K",
+    img: "https://www.tcl.com/usca/content/dam/tcl/products/home-theater/55-65R646_Master_0000s_0000_Front-copy.png",
+    price: "₹11,490",
+    oldPrice: "₹20,990",
+    description:
+      "32-inch HD Ready Smart TV with HDR display, built-in Wi-Fi, and streaming apps for easy access to your favorite shows and movies.",
+    rating: 4,
+    specifications: {
+  "Screen Size": "32 Inches",
+  "Brand": "TCL",
+  "Display Technology": "QLED",
+  "Resolution": "1080p (1920 × 1080)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "FHD QLED TV | 1GB RAM | 8GB ROM | 64-bit Quad Core Processor | Wi-Fi 4 | Multiple Eye Care | Google Assistant | Prime Video, Netflix, Hotstar, Zee5 and more | Web Browser | Screen Mirroring",
+  "Included Components":
+    "LED TV 1, Audio Cable 1, Stand 1, Power Cord 1, Remote Control 1, AAA Batteries 2",
+  "Connectivity Technology":
+    "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9",
+  "Product Dimensions": "18D x 71.5W x 46.5H cm"
+}
+
+  },
+  {
+    title: "TCL-3255K",
+    img: "https://pisces.bbystatic.com/image2/BestBuy_US/images/products/31b6d5c4-81eb-42a0-9b68-6ef228c91669.jpg;maxHeight=1920;maxWidth=900?format=webp",
+    price: "₹13,490",
+    oldPrice: "₹23,990",
+    description:
+      "43-inch Full HD Smart TV offering brilliant color reproduction, powerful audio, and access to major OTT apps for nonstop entertainment.",
+      specifications: {
+  "Screen Size": "32 Inches",
+  "Brand": "TCL",
+  "Display Technology": "QLED",
+  "Resolution": "1080p (1920 × 1080)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "FHD QLED TV | 1GB RAM | 8GB ROM | 64-bit Quad Core Processor | Wi-Fi 4 | Multiple Eye Care | Google Assistant | Prime Video, Netflix, Hotstar, Zee5 and more | Web Browser | Screen Mirroring",
+  "Included Components":
+    "LED TV 1, Audio Cable 1, Stand 1, User Manual 1, Remote 1, Warranty Card 1, AAA Batteries 2, Power Cord 1",
+  "Connectivity Technology":
+    "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9",
+  "Product Dimensions": "18D x 71.5W x 46.5H cm"
+}
+,
+    rating: 4,
+  },
+  {
+    title: "TCL-4355K",
+    img: "https://media.ldlc.com/r1600/ld/products/00/06/14/63/LD0006146320.jpg",
+    price: "₹18,990",
+    oldPrice: "₹45,990",
+    description:
+      "43-inch 4K Ultra HD Smart TV with HDR10, dynamic contrast enhancement, and slim bezels for a cinematic viewing experience.",
+      specifications: {
+  "Resolution": "4K QLED (3840 × 2160)",
+  "Refresh Rate": "60 Hz",
+  "Connectivity": "3 HDMI Ports, 1 USB Port, 1 JSB, 1 LAN, 1 Antenna Input, 1 Digital Audio Out, 1 AV Adapter",
+  "Sound": "30W Output, Dolby Atmos",
+  "Smart TV Features":
+    "4K QLED Google TV | 2GB RAM | 16GB ROM | 64-bit Quad Core Processor | Wi-Fi 5 | Game Master | Google Assistant | Prime Video, Netflix, Hotstar, Zee5 and more | Web Browser | Screen Mirroring | Works with Alexa | Multiple Eye Care | Energy Rating: 2 Star | Annual Energy Consumption: 135 kWh/Year",
+  "Display":
+    "4K UHD QLED Panel | HDR10+ | AiPQ Processor | Dolby Vision Atmos | HVA Panel | 178° Wide Viewing Angle | Micro Dimming | Metallic Bezel-Less Design | MEMC 60 Hz",
+  "Warranty Information":
+    "2-year warranty for TV and 6-month warranty for remote from date of purchase. Warranty claims can be processed using Amazon e-invoice.",
+  "Additional Information":
+    "Brand warranty can be availed using invoice. User manual can be accessed from brand website under About this item / Product details section."
+}
+,
+    rating: 4,
+  },
+  {
+    title: "TCL-5055K",
+    img: "https://aws-obg-image-lb-3.tcl.com/content/dam/brandsite/it-resources/product/kv/p1@2x.png",
+    price: "₹25,990",
+    oldPrice: "₹59,990",
+    description:
+      "50-inch 4K UHD Android TV powered by AiPQ Engine, Dolby Audio, and voice control for lifelike visuals and smart connectivity.",
+      specifications: {
+  "Screen Size": "50 Inches",
+  "Brand": "TCL",
+  "Display Technology": "QLED",
+  "Resolution": "1080p (1920 × 1080)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "2K FHD QLED TV | 1GB RAM | 8GB ROM | 64-bit Quad Core Processor | 2.4GHz/5GHz Dual-Band Wi-Fi | Multiple Eye Care | Google Assistant | Prime Video, Netflix, Hotstar, Zee5 and more | Web Browser | Screen Mirroring",
+  "Included Components":
+    "LED TV 1, Audio Cable 1, Stand 1, Remote Control 1, AAA Batteries 2",
+  "Connectivity Technology":
+    "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9",
+  "Product Dimensions": "7.1D x 111.1W x 68.4H cm"
+}
+,
+    rating: 4,
+  },
+  {
+    title: "TCL-43P6K",
+    img: "https://aws-obg-image-lb-1.tcl.com/content/dam/brandsite/region/europe/products/tv/p-series/p6k/id-image/43/tcl-43-p6k-hero-front-v2.png?t=1741067172823&w=800",
+    price: "₹22,990",
+    oldPrice: "₹53,990",
+    description:
+      "43-inch 4K QLED TV with Quantum Dot display, HDR10+, Dolby Vision, and slim design delivering vivid colors and smooth performance.",
+      specifications: {
+  "Resolution": "4K QLED (3840 × 2160)",
+  "Refresh Rate": "60 Hz",
+  "Connectivity": "3 HDMI Ports, 1 USB Port, 1 JSB, 1 LAN, 1 Antenna Input, 1 Digital Audio Out, 1 AV Adapter",
+  "Sound": "30W Output, Dolby Atmos",
+  "Smart TV Features":
+    "4K QLED Google TV | 2GB RAM | 16GB ROM | 64-bit Quad Core Processor | Wi-Fi 5 | Game Master | Google Assistant | Prime Video, Netflix, Hotstar, Zee5 and more | Web Browser | Screen Mirroring | Works with Alexa | Multiple Eye Care | Energy Rating: 2 Star | Annual Energy Consumption: 135 kWh/Year",
+  "Display":
+    "4K UHD QLED Panel | HDR10+ | AiPQ Processor | Dolby Vision Atmos | HVA Panel | 178° Wide Viewing Angle | Micro Dimming | Metallic Bezel-Less Design | MEMC 60 Hz",
+  "Warranty Information":
+    "2-year warranty for TV and 6-month warranty for remote from date of purchase. Warranty claims can be processed using Amazon e-invoice.",
+  "Additional Information":
+    "Brand warranty can be availed using invoice. User manual can be accessed from brand website under About this item / Product details section."
+}
+,
+    rating: 4,
+  },
+//   
+  {
+    title: "TCL-55P6K",
+    img: "https://subhanelectronics.pk/wp-content/uploads/2025/03/55P6.jpg",
+    price: "₹31,990",
+            oldPrice: "₹78,990",
+    description:
+      "55-inch HD Ready Smart TV with HDR display, built-in Wi-Fi, and streaming apps for easy access to your favorite shows and movies.",
+      specifications: {
+  "Screen Size": "55 Inches",
+  "Brand": "TCL",
+  "Display Technology": "QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "UHD QLED TV | 2GB RAM | 16GB ROM | 64-bit Quad Core Processor | Wi-Fi 5 | Multiple Eye Care | Google Assistant | Prime Video, Netflix, Hotstar, Zee5 and more | Web Browser | Screen Mirroring",
+  "Included Components":
+    "LED TV 1, Audio Cable 1, Stand 1, User Manual 1, Warranty Card 1, Power Cord 1, Remote Control 1, AAA Batteries 2",
+  "Connectivity Technology":
+    "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9",
+  "Product Dimensions": "27.4D x 122.4W x 89.3H cm"
+}
+,
+    rating: 4,
+  },
+  {
+    title: "TCL-65P6K",
+    img: "https://imgs.dev-almanea.com/media/catalog/product/4/0/40b5aefc8bb0deb15fefd6e3f3c88cd1e4f10f67e8e94ac7fde562d99bfa56bb.jpeg",
+     oldPrice: "-",
+            rating: 5,
+    description:
+      "65-inch Full HD Smart TV offering brilliant color reproduction, powerful audio, and access to major OTT apps for nonstop entertainment.",
+      specifications: {
+  "Screen Size": "65 Inches",
+  "Brand": "TCL",
+  "Display Technology": "LED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "Bezel-Less Design | Browser | Built-In Speaker | Chromecast | Flat",
+  "Included Components":
+    "Power Cable, Remote Control, User Manual",
+  "Connectivity Technology":
+    "Bluetooth, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "1.87:1",
+  "Product Dimensions": "27D x 144.6W x 83.8H cm"
+}
+,
+    rating: 4,
+  },
+  {
+    title: "TCL-75P6K",
+    img: "https://aws-obg-image-lb-2.tcl.com/content/dam/brandsite/region/europe/products/tv/p-series/p6k/id-image/75/tcl-75-p6k-hero-front.png?t=1741057459415&w=800",
+     price: "₹63,990",
+            oldPrice: "₹2000,990",
+    description:
+      "75-inch 4K Ultra HD Smart TV with HDR10, dynamic contrast enhancement, and slim bezels for a cinematic viewing experience.",
+      specifications: {
+  "Screen Size": "75 Inches",
+  "Brand": "TCL",
+  "Display Technology": "QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "120 Hz",
+  "Special Features":
+    "UHD QLED TV | 3GB RAM | 32GB ROM | 64-bit Quad Core Processor | Wi-Fi 5 | Multiple Eye Care | Google Assistant | Prime Video, Netflix, Hotstar, Zee5 and more | Web Browser | Screen Mirroring",
+  "Included Components":
+    "LED TV 1, Audio Cable 1, Stand 1, Power Cord 1, Remote Control 1, AAA Batteries 2",
+  "Connectivity Technology":
+    "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9",
+  "Product Dimensions": "34.3D x 166.6W x 102.8H cm"
+}
+,
+    rating: 4,
+  },
+  {
+    title: "TCL-43P71K/43P7K",
+    img: "https://cdn-files.kimovil.com/tv_front/0011/48/thumb_1047481_tv_front_big.jpg",
+   price: "₹25,490",
+            oldPrice: "₹54,990",
+    description:
+      "43-inch 4K UHD Android TV powered by AiPQ Engine, Dolby Audio, and voice control for lifelike visuals and smart connectivity.",
+      specifications: {
+  "Screen Size": "43 Inches",
+  "Brand": "TCL",
+  "Display Technology": "QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "UHD QLED TV | 2GB RAM | 16GB ROM | 64-bit Quad Core Processor | Wi-Fi 5 | Multiple Eye Care | Google Assistant | Prime Video, Netflix, Hotstar, Zee5 and more | Web Browser | Screen Mirroring",
+  "Included Components":
+    "LED TV 1, Audio Cable 1, Stand 1, Power Cord 1, Remote Control 1, AAA Batteries 2",
+  "Connectivity Technology":
+    "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9",
+  "Product Dimensions": "18.5D x 95.6W x 103.5H cm"
+}
+,
+    rating: 4,
+
+  },
+  {
+    title: "TCL-50P7K",
+    img: "https://media.currys.biz/i/currysprod/10275959?$l-large$&fmt=auto",
+   price: "₹34,990",
+            oldPrice: "₹66,990",
+    description:
+      "50-inch 4K QLED TV with Quantum Dot display, HDR10+, Dolby Vision, and slim design delivering vivid colors and smooth performance.",
+      specifications: {
+  "Screen Size": "50 Inches",
+  "Brand": "TCL",
+  "Model": "50P7K",
+  "Display Technology": "QLED",
+  "Resolution": "4K UHD",
+  "Included Components":
+    "TV QLED 50\" TCL 50P7K 4K UHD Google TV",
+  "Colour": "Black",
+  "Item Weight": "11.6 kg",
+  "Model Year": "2025"
+}
+,
+    rating: 4,
+  },
+    {
+            title: "TCL-55P71K/55P7K",
+            img: "https://www.pricekeeda.com/uploads/product/36118/tcl-55p71k-55-inch-uhd-smart-qled-tv683bf06de1f15.jpg",
+            price: "₹36,490",
+            oldPrice: "₹80,990",
+            rating: 5,
+            description:
+              "55-inch HD Ready Smart TV with HDR display, built-in Wi-Fi, and streaming apps for easy access to your favorite shows and movies.",
+            specifications: {
+              "Screen Size": "55 Inches",
+  "Brand": "TCL",
+  "Display Technology": "QLED",
+  "Resolution": "4K",
+  "Refresh Rate": "60 Hz",
+  "Special Features": "UHD QLED TV, 2 GB RAM, 16 GB ROM, 64-bit Quad Core Processor, Wi-Fi 5, Multiple Eye Care, Google Assistant, Prime Video, Netflix, Hotstar, Zee5 and more, Web Browser, Screen Mirroring",
+  "Included Components": "1 LED TV, 1 Audio Cable, 1 Stand, 1 Power Cord, 1 Remote Control, 2 Batteries",
+  "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9",
+  "Product Dimensions": "27.4D x 122.4W x 89.3H cm"
+            },
+          },
+          {
+            title: "TCL-65P7K",
+            img: "https://assets.mmsrg.com/isr/166325/c1/-/ASSET_MMS_153388556/fee_786_587_png",
+            price: "₹49,990",
+            oldPrice: "129,990",
+            rating: 5,
+            description:
+              "65-inch Full HD Smart TV offering brilliant color reproduction, powerful audio, and access to major OTT apps for nonstop entertainment.",
+            specifications: {
+               "Screen Size": "65 Inches",
+  "Brand": "TCL",
+  "Display Technology": "QLED",
+  "Resolution": "4K",
+  "Refresh Rate": "60 Hz",
+  "Special Features": "UHD QLED TV, 2 GB RAM, 16 GB ROM, 64-bit Quad Core Processor, Wi-Fi 4, Multiple Eye Care, Google Assistant, Prime Video, Netflix, Hotstar, Zee5 and more, Web Browser, Screen Mirroring",
+  "Included Components": "1 LED TV, 1 Audio Cable, 1 Stand, 1 User Manual, 1 Warranty Card, 1 Power Cord, 1 Remote Control, 2 Batteries",
+  "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9",
+  "Product Dimensions": "32D x 144.4W x 76.3H cm"
+            },
+          },
+          {
+            title: "TCL-75P7K",
+            img: "https://subhanelectronics.pk/wp-content/uploads/2025/02/75P7k.png",
+            price: "₹68,990",
+            oldPrice: "₹259,990",
+            rating: 3,
+            description:
+              "75-inch 4K Ultra HD Smart TV with HDR10, dynamic contrast enhancement, and slim bezels for a cinematic viewing experience.",
+            specifications: {
+              "Screen Size": "75 Inches",
+  "Brand": "TCL",
+  "Display Technology": "LED",
+  "Resolution": "4K",
+  "Refresh Rate": "60 Hz",
+  "Special Features": "4K UHD Google TV, 2GB RAM, 16 GB ROM, 64-bit Quad Core Processor, 2.4GHz/5GHz dual-band Wi-Fi, Multiple Eye Care, Google Assistant, Prime Video, Netflix, Hotstar, Zee5 and more, Web Browser, Screen Mirroring",
+  "Included Components": "1 LED TV, 1 Audio Cable, 1 Stand, 1 Power Cord, 1 Remote Control, 2 Batteries",
+  "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9",
+  "Product Dimensions": "34.9D x 166.7W x 102.7H cm"
+            },
+          },
+          {
+            title: "TCL-55P8K",
+            img: "https://m.media-amazon.com/images/I/51GYt1uMeGL._SY300_SX300_QL70_ML2_.jpg",
+            price: "₹44,490",
+            oldPrice: "₹119,990",
+            rating: 3,
+            description:
+              "43-inch 4K UHD Android TV powered by AiPQ Engine, Dolby Audio, and voice control for lifelike visuals and smart connectivity.",
+            specifications: {
+             "Screen Size": "55 Inches",
+  "Brand": "TCL",
+  "Display Technology": "LED",
+  "Resolution": "4K",
+  "Refresh Rate": "60 Hz",
+  "Special Features": "Smart TV voice control options, 4K Android TV + HDR, AI-Google Assistant, Google Cast + T-cast, Bluetooth, Android 9.0",
+  "Included Components": "1 LED TV, 1 Table Top Stand, 1 Wall Mount Bracket, 1 User Manual, 1 Warranty Card, 1 Remote Control",
+  "Connectivity Technology": "HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9",
+  "Supported Internet Services": "All Android apps supported by source provider, Google Play Music, Google Play Store, Hotstar, Sony Liv, YouTube, Zee5"
+            },
+          },
+          {
+            title: "TCL-65P8K",
+            img: "https://media-ik.croma.com/prod/https://media.croma.com/image/upload/v1745944878/Croma%20Assets/Entertainment/Television/Images/315577_0_fkizky.png?tr=w-600",
+            price: "₹67,990",
+            oldPrice: "₹169,990",
+            rating: 3,
+            description:
+              "50-inch 4K QLED TV with Quantum Dot display, HDR10+, Dolby Vision, and slim design delivering vivid colors and smooth performance.",
+            specifications: {
+               "Screen Size": "65 Inches",
+  "Brand": "TCL",
+  "Display Technology": "QLED",
+  "Resolution": "4K",
+  "Refresh Rate": "60 Hz",
+  "Special Features": "UHD QLED TV, 2 GB RAM, 16 GB ROM, 64-bit Quad Core Processor, Wi-Fi 4, Multiple Eye Care, Google Assistant, Prime Video, Netflix, Hotstar, Zee5 and more, Web Browser, Screen Mirroring",
+  "Included Components": "1 LED TV, 1 Audio Cable, 1 Stand, 1 User Manual, 1 Warranty Card, 1 Power cord, 1 Remote Control, 2 Batteries",
+  "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9",
+  "Product Dimensions": "32D x 144.4W x 76.3H Centimeters"
+            },
+          },
+];
+
+
+
+
+      const prod = JSON.parse(localStorage.getItem("selectedProduct"));
+      const productDetails = document.getElementById("productDetails");
+      const relatedProducts = document.getElementById("relatedProducts");
+
+      if (prod) {
+        const stars = "★".repeat(prod.rating) + "☆".repeat(5 - prod.rating);
+
+        // Main product
+        productDetails.innerHTML = `
+      <div class="col-md-6 text-center">
+        <img src="${prod.img}" alt="${prod.title}" class="product-img" />
+      </div>
+      <div class="col-md-6">
+        <h1 class="product-title">${prod.title}</h1>
+        <div class="text-warning mb-2" style="font-size:1.2rem;">${stars}</div>
+        <p class="text-muted mb-3">${prod.description}</p>
+        <div class="mb-4">
+          <span class="product-price">${prod.price}</span>
+          <span class="product-oldprice">${prod.oldPrice}</span>
+        </div>
+          <div class="quantity-box">
+        <button class="quantity-btn" onclick="changeQty(-1)">−</button>
+        <span id="quantity" class="quantity-number">1</span>
+        <button class="quantity-btn" onclick="changeQty(1)">+</button>
+      </div>
+       <div class="d-flex flex-wrap gap-3 mt-3">
+  <button class="btn btn-outline-dark flex-fill d-flex align-items-center justify-content-center gap-2" onclick="addToCart()">
+    <i class="fa-solid fa-cart-shopping"></i> Add to Cart
+  </button>
+  <button class="btn btn-danger flex-fill d-flex align-items-center justify-content-center gap-2">
+    <i class="fa-solid fa-bolt"></i> Book Now
+  </button>
+</div>
+      </div>
+    `;
+
+       if (prod.specifications) {
+      const specsDiv = document.createElement("div");
+      specsDiv.className = "mt-5";
+      specsDiv.innerHTML = `
+        <h4 class="fw-bold mb-3">Specifications</h4>
+        <table class="table table-bordered">
+          ${Object.entries(prod.specifications)
+            .map(
+              ([key, value]) =>
+                `<tr><th style="width:30%">${key}</th><td>${value}</td></tr>`
+            )
+            .join("")}
+        </table>
+      `;
+      productDetails.appendChild(specsDiv);
+    }
+        // Related products
+        const others = products.filter((p) => p.title !== prod.title);
+        others.forEach((item) => {
+          const stars = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+          const card = document.createElement("div");
+          card.className = "related-card";
+          card.innerHTML = `
+        <img src="${item.img}" class="related-image" alt="${item.title}">
+        <h5 class="related-title">${item.title}</h5>
+        <div class="text-warning mb-2" style="font-size: 0.9rem;">${stars}</div>
+        <div>
+          <span class="related-price">${item.price}</span>
+          <span class="related-oldprice">${item.oldPrice}</span>
+        </div>
+      `;
+          card.onclick = () => {
+            localStorage.setItem("selectedProduct", JSON.stringify(item));
+            window.location.reload();
+          };
+          relatedProducts.appendChild(card);
+        });
+      }
+    </script>
+<footer class="py-5" style="background-color: #f8f6f6; font-size: 1.05rem;">
+  <div class="container">
+    <div class="row gy-4">
+      <!-- About Section -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">
+            <span style="color: #e63946;"> ALAGARMALAIYAAN</span>
+        </h5>
+        <p class="text-muted mb-0" style="line-height: 1.7;">
+          Premium home furniture, wardrobes, and appliances designed for modern living and ultimate comfort.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Quick Links</h5>
+        <ul class="list-unstyled" style="line-height: 2;">
+          <li><a href="index.html" class="text-decoration-none text-dark">Home</a></li>
+          <li><a href="furniture1.html" class="text-decoration-none text-dark">Furniture</a></li>
+          <li><a href="sofas.html" class="text-decoration-none text-dark">Sofa Sets</a></li>
+          <li><a href="wardrobes.html" class="text-decoration-none text-dark">Wardrobes</a></li>
+          <li><a href="appliances.html" class="text-decoration-none text-dark">Appliances</a></li>
+          <li><a href="acs.html" class="text-decoration-none text-dark">ACs</a></li>
+          <li><a href="vc-tv.html" class="text-decoration-none text-dark">Tv</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Support</h5>
+        <ul class="list-unstyled" style="line-height: 2;">
+          <li><a href="shipping_policy.html" class="text-decoration-none text-dark">Shipping</a></li>
+          <li><a href="return_policy.html" class="text-decoration-none text-dark">Returns</a></li>
+          <li><a href="warrenty_policy.html" class="text-decoration-none text-dark">Warranty</a></li>
+          <li><a href="privacy_policy.html" class="text-decoration-none text-dark">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Contact</h5>
+        <p class="mb-1 text-muted" style="font-size: 1rem;">Email: www.alagarmalaiyaan.com</p>
+        <div>
+          <a href="#" class="text-dark me-3 fs-4"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-dark me-3 fs-4"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-dark fs-4"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4" />
+    <p class="text-center text-muted mb-0" style="font-size: 0.95rem;">
+      © 2025 ALAGARMALAIYAAN . All rights reserved.
+    </p>
+  </div>
+</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+      // Mobile dropdown click toggle
+      document.querySelectorAll(".dropdown-toggle").forEach((dropdown) => {
+        dropdown.addEventListener("click", function (e) {
+          if (window.innerWidth <= 991) {
+            e.preventDefault();
+            let menu = this.nextElementSibling;
+            menu.classList.toggle("show");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

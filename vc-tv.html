@@ -1,276 +1,608 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Alagarmalaiyaan</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alagarmalaiyaan</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
     <link
       href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="style.css">
-  <style>
-    /* body { background-color: #f8f9fa; } */
-    .furniture-section { padding: 60px 0; }
-    .furniture-heading {
-      text-align: center; font-size: 2.5rem; font-weight: 700;
-      color: #222; margin-bottom: 20px;
-    }
-    .furniture-heading::after {
-      content: ""; display: block; width: 70px; height: 4px;
-      background-color: #a60000; margin: 10px auto 0; border-radius: 2px;
-    }
-    .furniture-card {
-      background-color: #fff; border-radius: 15px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      text-align: center; transition: all 0.3s ease;
-      text-decoration: none; color: inherit; cursor: pointer;
-      padding: 20px; height: 100%;
-    }
-    .furniture-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-    }
-    .furniture-image {
-      max-width: 100%; height: 250px; object-fit: contain;
-    }
-    .furniture-title {
-      font-size: 1.1rem; font-weight: 600; color: #333;
-      margin-top: 20px; margin-bottom: 15px;
-    }
-    .furniture-price { font-weight: 700; color: #a60000; font-size: 1.1rem; }
-    .furniture-oldprice {
-      text-decoration: line-through; color: #999;
-      font-size: 1rem; margin-left: 10px;
-    }
-    .sale-banner {
-      position: relative;
-      border-radius: 15px;
-      overflow: hidden;
-      background: linear-gradient(to bottom right, rgba(255,255,255,0.6), rgba(220, 200, 180, 0.8)), 
-                  url('https://m.media-amazon.com/images/S/aplus-media-library-service-media/33f002bf-9022-4851-aa85-2ea8740ae573.__CR0,0,970,600_PT0_SX970_V1___.png') center/cover no-repeat;
-      box-shadow: 0 4px 25px rgba(0,0,0,0.08);
-      color: #2d2d2d;
-      padding: 80px 60px;
-    }
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* body { background-color: #f8f9fa; } */
+      .furniture-section {
+        padding: 60px 0;
+      }
+      .furniture-heading {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 20px;
+      }
+      .furniture-heading::after {
+        content: "";
+        display: block;
+        width: 70px;
+        height: 4px;
+        background-color: #a60000;
+        margin: 10px auto 0;
+        border-radius: 2px;
+      }
+      .furniture-card {
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+        padding: 20px;
+        height: 100%;
+      }
+      .furniture-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+      .furniture-image {
+        max-width: 100%;
+        height: 250px;
+        object-fit: contain;
+      }
+      .furniture-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-top: 20px;
+        margin-bottom: 15px;
+      }
+      .furniture-price {
+        font-weight: 700;
+        color: #a60000;
+        font-size: 1.1rem;
+      }
+      .furniture-oldprice {
+        text-decoration: line-through;
+        color: #999;
+        font-size: 1rem;
+        margin-left: 10px;
+      }
+      .sale-banner {
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+        background: linear-gradient(
+            to bottom right,
+            rgba(255, 255, 255, 0.6),
+            rgba(220, 200, 180, 0.8)
+          ),
+          url("https://m.media-amazon.com/images/S/aplus-media-library-service-media/33f002bf-9022-4851-aa85-2ea8740ae573.__CR0,0,970,600_PT0_SX970_V1___.png")
+            center/cover no-repeat;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+        color: #2d2d2d;
+        padding: 80px 60px;
+      }
 
-    .sale-banner h1 {
-      font-size: 3rem;
-      font-weight: 700;
-      color: #3a2e1f;
-    }
+      .sale-banner h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #3a2e1f;
+      }
 
-    .sale-banner h4 {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: #403a35;
-    }
+      .sale-banner h4 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #403a35;
+      }
 
-    .sale-banner p {
-      font-size: 1.1rem;
-      color: #5c534c;
-    }
+      .sale-banner p {
+        font-size: 1.1rem;
+        color: #5c534c;
+      }
 
-    .btn-shop {
-      background-color: #3a2e1f;
-      color: #fff;
-      padding: 12px 30px;
-      border-radius: 5px;
-      font-weight: 600;
-      border: none;
-      transition: all 0.3s ease;
-    }
+      .btn-shop {
+        background-color: #3a2e1f;
+        color: #fff;
+        padding: 12px 30px;
+        border-radius: 5px;
+        font-weight: 600;
+        border: none;
+        transition: all 0.3s ease;
+      }
 
-    .btn-shop:hover {
-      background-color: #e63946;
-      color: #fff;
-    }
-    /* ===== Responsive Design for .sale-banner ===== */
+      .btn-shop:hover {
+        background-color: #e63946;
+        color: #fff;
+      }
+      /* ===== Responsive Design for .sale-banner ===== */
 
-/* For tablets and small laptops (≤ 992px) */
-@media (max-width: 992px) {
-  .sale-banner {
-    padding: 60px 40px;
-    background-position: center;
-  }
+      /* For tablets and small laptops (≤ 992px) */
+      @media (max-width: 992px) {
+        .sale-banner {
+          padding: 60px 40px;
+          background-position: center;
+        }
 
-  .sale-banner h1 {
-    font-size: 2.5rem;
-  }
+        .sale-banner h1 {
+          font-size: 2.5rem;
+        }
 
-  .sale-banner h4 {
-    font-size: 1.3rem;
-  }
+        .sale-banner h4 {
+          font-size: 1.3rem;
+        }
 
-  .sale-banner p {
-    font-size: 1rem;
-  }
+        .sale-banner p {
+          font-size: 1rem;
+        }
 
-  .btn-shop {
-    padding: 10px 25px;
-    font-size: 0.95rem;
-  }
-}
+        .btn-shop {
+          padding: 10px 25px;
+          font-size: 0.95rem;
+        }
+      }
 
-/* For tablets and large phones (≤ 768px) */
-@media (max-width: 768px) {
-  .sale-banner {
-    text-align: center;
-    padding: 50px 30px;
-  }
+      /* For tablets and large phones (≤ 768px) */
+      @media (max-width: 768px) {
+        .sale-banner {
+          text-align: center;
+          padding: 50px 30px;
+        }
 
-  .sale-banner h1 {
-    font-size: 2rem;
-  }
+        .sale-banner h1 {
+          font-size: 2rem;
+        }
 
-  .sale-banner h4 {
-    font-size: 1.2rem;
-  }
+        .sale-banner h4 {
+          font-size: 1.2rem;
+        }
 
-  .sale-banner p {
-    font-size: 0.95rem;
-  }
+        .sale-banner p {
+          font-size: 0.95rem;
+        }
 
-  .btn-shop {
-    width: 100%;
-    max-width: 250px;
-  }
-}
+        .btn-shop {
+          width: 100%;
+          max-width: 250px;
+        }
+      }
 
-/* For small phones (≤ 576px) */
-@media (max-width: 576px) {
-  .sale-banner {
-    padding: 40px 20px;
-  }
+      /* For small phones (≤ 576px) */
+      @media (max-width: 576px) {
+        .sale-banner {
+          padding: 40px 20px;
+        }
 
-  .sale-banner h1 {
-    font-size: 1.7rem;
-  }
+        .sale-banner h1 {
+          font-size: 1.7rem;
+        }
 
-  .sale-banner h4 {
-    font-size: 1.1rem;
-  }
+        .sale-banner h4 {
+          font-size: 1.1rem;
+        }
 
-  .sale-banner p {
-    font-size: 0.9rem;
-  }
+        .sale-banner p {
+          font-size: 0.9rem;
+        }
 
-  .btn-shop {
-    font-size: 0.9rem;
-    padding: 8px 20px;
-  }
-}
+        .btn-shop {
+          font-size: 0.9rem;
+          padding: 8px 20px;
+        }
+      }
+    </style>
+  </head>
 
-  </style>
-</head>
+  <body>
+    <nav class="navbar navbar-expand-lg py-3 sticky-top shadow-sm">
+      <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand" href="#">ALAGARMALAIYAAN</a>
 
-<body>
+        <!-- Toggler -->
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navmenu"
+        >
+          <i class="bi bi-list fs-2"></i>
+        </button>
 
- <nav class="navbar navbar-expand-lg py-3 sticky-top shadow-sm">
-    <div class="container">
-      <!-- Brand -->
-      <a class="navbar-brand" href="#">ALAGARMALAIYAAN</a>
+        <!-- Nav Menu -->
+        <div class="collapse navbar-collapse" id="navmenu">
+          <ul class="navbar-nav mx-auto text-center">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Home</a>
+            </li>
 
-      <!-- Toggler -->
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
-        <i class="bi bi-list fs-2"></i>
-      </button>
+            <!-- Furniture -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="furnitureMenu"
+                >Furniture</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="furniture1.html"
+                    >All Furniture</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="sofas.html">Sofa Sets</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="wardrobes.html">Wardrobes</a>
+                </li>
+                <!-- <li><a class="dropdown-item" href="tables.html">Tables</a></li> -->
+              </ul>
+            </li>
 
-      <!-- Nav Menu -->
-      <div class="collapse navbar-collapse" id="navmenu">
-        <ul class="navbar-nav mx-auto text-center">
-          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+            <!-- Appliances -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="applianceMenu"
+                >Appliances</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="appliances.html"
+                    >All Appliances</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="acs.html">Air Conditioners</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="refrigerators.html"
+                    >Refrigerators</a
+                  >
+                </li>
+                <!-- <li><a class="dropdown-item" href="washingmachines.html">Washing Machines</a></li> -->
+              </ul>
+            </li>
 
-          <!-- Furniture -->
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="furnitureMenu">Furniture</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="furniture1.html">All Furniture</a></li>
-              <li><a class="dropdown-item" href="sofas.html">Sofa Sets</a></li>
-              <li><a class="dropdown-item" href="wardrobes.html">Wardrobes</a></li>
-              <!-- <li><a class="dropdown-item" href="tables.html">Tables</a></li> -->
-            </ul>
-          </li>
+            <li class="nav-item">
+              <a href="acs.html" class="nav-link">ACs</a>
+            </li>
 
-          <!-- Appliances -->
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="applianceMenu">Appliances</a>
-            <ul class="dropdown-menu">
-              <li><a class="dropdown-item" href="appliances.html">All Appliances</a></li>
-              <li><a class="dropdown-item" href="acs.html">Air Conditioners</a></li>
-              <li><a class="dropdown-item" href="refrigerators.html">Refrigerators</a></li>
-              <!-- <li><a class="dropdown-item" href="washingmachines.html">Washing Machines</a></li> -->
-            </ul>
-          </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="furnitureMenu"
+                >TV</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="vc-tv.html">VU</a></li>
+                <li><a class="dropdown-item" href="tcl.html">TCL</a></li>
+                <li><a class="dropdown-item" href="LG.html">LG</a></li>
+                <li>
+                  <a class="dropdown-item" href="samsung.html">Samsung</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="mi-tv.html">MI</a>
+                </li>
+                <!-- <li><a class="dropdown-item" href="tables.html">Tables</a></li> -->
+              </ul>
+            </li>
 
-          <li class="nav-item"><a href="acs.html" class="nav-link">ACs</a></li>
-                    <li class="nav-item"><a href="vc-tv.html" class="nav-link">VU-Tv</a></li>
+            <li class="nav-item">
+              <a href="contact.html" class="nav-link">Contact</a>
+            </li>
+          </ul>
 
-          <li class="nav-item"><a href="contact.html" class="nav-link">Contact</a></li>
-        </ul>
-
-        <!-- Cart -->
-        <a href="#" class="text-dark position-relative ms-lg-3 mt-3 mt-lg-0 d-inline-block">
-          <i class="bi bi-cart fs-4"></i>
-          <span
-            id="cartCount"
-            class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+          <!-- Cart -->
+          <a
+            href="#"
+            class="text-dark position-relative ms-lg-3 mt-3 mt-lg-0 d-inline-block"
           >
-            0
-          </span>
-        </a>
+            <i class="bi bi-cart fs-4"></i>
+            <span
+              id="cartCount"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            >
+              0
+            </span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid bg-white">
+      <div class="container my-5">
+        <div class="sale-banner">
+          <h1 style="text-transform: uppercase">VU Tv Collection</h1>
+          <h4 class="mt-2">best Sale</h4>
+          <!-- <p class="mt-2 mb-4">Up to 50% Off | Limited Time Offer</p> -->
+          <button class="btn-shop">SHOP NOW</button>
+        </div>
       </div>
     </div>
-  </nav>
 
-<div class="container-fluid bg-white">
-   <div class="container my-5">
-    <div class="sale-banner">
-      <h1 style="text-transform: uppercase;">VU Tv Collection
-</h1>
-      <h4 class="mt-2">best Sale</h4>
-      <!-- <p class="mt-2 mb-4">Up to 50% Off | Limited Time Offer</p> -->
-      <button class="btn-shop">SHOP NOW</button>
-    </div>
-  </div>
-</div>
+    <div class="container-fluid" style="background-color: #f8f9fa">
+      <section class="furniture-section">
+        <div class="container">
+          <h2 class="furniture-heading">VU TV Collection</h2>
+          <div class="row g-4 justify-content-center" id="productList"></div>
+        </div>
+      </section>
 
-<div class="container-fluid " style="background-color: #f8f9fa;">
+      <script>
+        const products = [
+          {
+            title: "VU GLO QLED TV(43GLOQLED25)",
+            img: "https://m.media-amazon.com/images/I/71skhCAnLoL._SX679_.jpg",
+            price: "₹35000",
+            oldPrice: "₹39,999",
+            rating: 4,
+            description:
+              "A+ Grade Glo Panel | 4K QLED | Dolby Vision with 400 nits Brightness | 24W Dolby Atmos Sound System | World's First Instant Network Remote | Android & iPhone Casting | Google TV OS | 1.5GHz VuOn™ AI Processor | 2GB/16GB | 3 Years Warranty",
+                specifications: {
+        "Screen Size": "43 Inches",
+        "Brand": "Vu",
+        "Display Technology": "QLED",
+        "Resolution": "4K (3840 × 2160)",
+        "Refresh Rate": "60 Hz",
+        "Special Features":
+          "4K QLED | A+ Grade Glo Panel | 400 Nits Brightness | Dolby Atmos | HDR10 & HLG | Motion Enhancement with MEMC | Cricket Mode | Cinema Mode | AI Smart Scene & Upscale | 24W Sound | Dolby Atmos | Auto Volume Control | HDMI 2.1 | 1.5GHz VuOn™ Processor | 2GB RAM & 16GB Storage | VRR | ALLM | HDR Gaming | Game Mode | Game Dashboard | ActiVoice Remote | Apple Airplay | 2-way Bluetooth 5.3 | Dual Band 5GHz Wi-Fi | Camera Connectivity | Eye Comfort Mode",
+        "Included Components":
+          "2 AAA Batteries, Power Cable, Remote Control, Wall Bracket, Welcome Kit Guide",
+        "Connectivity":
+          "Bluetooth, Ethernet, HDMI, USB, Wi-Fi",
+        "Aspect Ratio": "16:9, 4:3",
+        "Product Dimensions":
+          "22.3D x 96.3W x 61.1H cm",
+      },
+          },
+          {
+            title: "VU GLO QLED TV(50GLOQLED25)",
+            img: "https://i.gadgets360cdn.com/products/large/vu-glo-led-tv-db-800x600-1663069594.jpg",
+            price: "₹42000",
+            oldPrice: "₹59,999",
+            rating: 4,
+            description:
+              "A+ Grade Glo Panel | 4K QLED | Dolby Vision with 400 nits Brightness | 24W Dolby Atmos Sound System | World's First Instant Network Remote | Android & iPhone Casting | Google TV OS | 1.5GHz VuOn™ AI Processor | 2GB/16GB | 3 Years Warranty",
+          
 
-  <section class="furniture-section">
-    <div class="container">
-      <h2 class="furniture-heading">VU TV Collection</h2>
-      <div class="row g-4  justify-content-center" id="productList"></div>
-    </div>
-  </section>
+              specifications: {
+  "Screen Size": "50 Inches",
+  "Brand": "Vu",
+  "Display Technology": "QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "4K QLED | A+ Grade Glo Panel | 400 Nits Brightness | Dolby Vision | HDR10 & HLG | Motion Enhancement with MEMC | Cricket Mode | Cinema Mode | AI Smart Scene & Upscale | 24W Sound | Dolby Atmos | Auto Volume Control | HDMI 2.1 | 1.5GHz VuOn™ Processor | 2GB RAM & 16GB Storage | VRR | ALLM | HDR Gaming | Game Mode | Game Dashboard | ActiVoice Remote | Apple Airplay | 2-way Bluetooth 5.3 | Dual Band 5GHz Wi-Fi | Camera Connectivity | Chromecast | Eye Comfort Mode",
+  "Included Components":
+    "2 AAA Batteries, Power Cable, Remote Control, Wall Bracket, Welcome Kit Guide",
+  "Connectivity":
+    "Bluetooth, Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9, 4:3",
+  "Product Dimensions": "27.4D x 111.9W x 70.2H cm",
+},
 
- <script>
-  const products = [
-    { title: "VU GLO QLED TV(43GLOQLED25)", img: "https://m.media-amazon.com/images/I/71skhCAnLoL._SX679_.jpg", price: "₹35000", oldPrice: "₹39,999", rating: 4 },
-    { title: "VU GLO QLED TV(50GLOQLED25)", img: "https://i.gadgets360cdn.com/products/large/vu-glo-led-tv-db-800x600-1663069594.jpg", price: "₹42000", oldPrice: "₹59,999", rating: 4 },
-    { title: "VU GLO QLED TV(55GLOQLED25)", img: "https://m.media-amazon.com/images/I/71ep8pVlgyL._SL1500_.jpg", price: "₹50000", oldPrice: "₹69,999", rating: 4 },
-    { title: "VU GLO QLED TV(65GLOQLED25)", img: "https://cdn1.smartprix.com/rx-iVctiBLrk-w1200-h1200/VctiBLrk.jpg", price: "₹70000", oldPrice: "₹89,999", rating: 4 },
-    { title: "VU GLO QLED TV(75GLOQLED25)", img: "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQA-1UJVF6DJiwJXhbx1iVdOXrWD3KqdFCgEtLHajvbA77gNayP", price: "₹85000", oldPrice: "₹99,999", rating: 4 },
-    { title: "VU VIBE DV QLED TV(55 VIBE-DV)", img: "https://mlkxmk441j4h.i.optimole.com/w:1280/h:1280/q:mauto/ig:avif/id:49b5255a19fcc18b6ea2477936919828/https://www.vmone.in/Vu-55-inch-Vibe-Series-QLED-4K-Google-TV-55VIBE24.png", price: "₹600000", oldPrice: "₹900000", rating: 5 },
-    { title: "VU VIBE DV QLED TV(65 VIBE-DV)", img: "https://cdn1.smartprix.com/rx-iVctiBLrk-w1200-h1200/VctiBLrk.jpg", price: "₹800000", oldPrice: "₹900000", rating: 5 },
-    { title: "VU MASTERPRIE QLEDCE(55MASTER PIECE)", img: "https://dukaan.b-cdn.net/2000x2000/webp/media/338162e7-b666-4165-8e35-ef24947c0ba2.jpg", price: "₹65000", oldPrice: "₹69,000", rating: 3 },
-    { title: "VU MASTERPRIE QLEDCE(65MASTER PIECE)", img: "https://cdn1.smartprix.com/rx-irp7GzsIO-w1200-h1200/rp7GzsIO.jpg", price: "₹70000", oldPrice: "₹77,000", rating: 3 },
-    { title: "VU MASTERPRIE QLEDCE(75MASTER PIECE)", img: "https://vutvs.com/cdn/shop/files/vu-masterpiece-frame-75.png?v=1748596390", price: "₹135000", oldPrice: "₹155,000", rating: 3 },
-     ];
+            },
+            
+            
+          {
+            title: "VU GLO QLED TV(55GLOQLED25)",
+            img: "https://m.media-amazon.com/images/I/71ep8pVlgyL._SL1500_.jpg",
+            price: "₹50000",
+            oldPrice: "₹69,999",
+            rating: 4,
+            description:
+              "A+ Grade Glo Panel | 4K QLED | Dolby Vision with 400 nits Brightness | 24W Dolby Atmos Sound System | World's First Instant Network Remote | Android & iPhone Casting | Google TV OS | 1.5GHz VuOn™ AI Processor | 2GB/16GB | 3 Years Warranty",
+              specifications: {
+  "Screen Size": "55 Inches",
+  "Brand": "Vu",
+  "Display Technology": "QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "4K QLED | A+ Grade Glo Panel | 400 Nits Brightness | Dolby Vision | HDR10 & HLG | Motion Enhancement with MEMC | Cricket Mode | Cinema Mode | AI Smart Scene & Upscale | 24W Sound | Dolby Audio | Auto Volume Control | HDMI 2.1 | 1.5GHz VuOn™ Processor | 2GB RAM & 16GB Storage | VRR | ALLM | HDR Gaming | Game Mode | Game Dashboard | ActiVoice Remote | Apple Airplay | 2-way Bluetooth 5.3 | Dual Band 5GHz Wi-Fi | Camera Connectivity | Chromecast | Eye Comfort Mode",
+  "Included Components":
+    "2 AAA Batteries, Power Cable, Remote Control, Wall Bracket, Welcome Kit Guide",
+  "Connectivity":
+    "Bluetooth, Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9, 4:3",
+  "Product Dimensions": "27.4D x 123.4W x 76.8H cm",
+},
 
-  const productList = document.getElementById("productList");
+          },
+          {
+            title: "VU GLO QLED TV(65GLOQLED25)",
+            img: "https://cdn1.smartprix.com/rx-iVctiBLrk-w1200-h1200/VctiBLrk.jpg",
+            price: "₹70000",
+            oldPrice: "₹89,999",
+            rating: 4,
+            description:
+              "Integrated Soundbar for Dialogue Clarity | 4K QLED | Dolby Vision with 400 nits Brightness | 88W Dolby Atmos Sound System | World's First Instant Network Remote | 1.5GHz VuOn™ AI Processor | Google TV OS | 2GB+16GB | 2-Way Bluetooth | 3 Years Warranty",
+              specifications: {
+  "Screen Size": "65 Inches",
+  "Brand": "Vu",
+  "Display Technology": "QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "4K QLED | A+ Grade Glo Panel | 400 Nits Brightness | Dolby Vision | HDR10 & HLG | Motion Enhancement with MEMC | Cricket Mode | Cinema Mode | AI Smart Scene & Upscale | 24W Dolby Audio Sound | Auto Volume Control | HDMI 2.1 | 1.5GHz VuOn™ Processor | 2GB RAM & 16GB Storage | VRR | ALLM | HDR Gaming | Game Mode | Game Dashboard | ActiVoice Remote Control | Apple Airplay | 2-way Bluetooth 5.3 | Dual Band 5GHz Wi-Fi | Camera Connectivity | Chromecast Built-in | Eye Comfort Mode",
+  "Included Components":
+    "2 AAA Batteries, Power Cable, Remote Control, Wall Bracket, Welcome Kit Guide",
+  "Connectivity Technology":
+    "Bluetooth, Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9, 4:3",
+  "Product Dimensions": "30D x 145.3W x 89.6H cm"
+}
 
-  products.forEach(prod => {
-    const card = document.createElement("div");
-    card.className = "col-md-3 col-sm-6";
+          },
+          {
+            title: "VU GLO QLED TV(75GLOQLED25)",
+            img: "https://encrypted-tbn3.gstatic.com/images?q=tbn:ANd9GcQA-1UJVF6DJiwJXhbx1iVdOXrWD3KqdFCgEtLHajvbA77gNayP",
+            price: "₹85000",
+            oldPrice: "₹99,999",
+            rating: 4,
+            description:
+              "Integrated Soundbar for Dialogue Clarity | 4K QLED | Dolby Vision with 400 nits Brightness | 88W Dolby Atmos Sound System | World's First Instant Network Remote | 1.5GHz VuOn™ AI Processor | Google TV OS | 2GB+16GB | 2-Way Bluetooth | 3 Years Warranty",
+              specifications: {
+  "Screen Size": "75 Inches",
+  "Brand": "Vu",
+  "Display Technology": "QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "4K QLED | A+ Grade Glo Panel | 400 Nits Brightness | Dolby Vision | HDR10 & HLG | Motion Enhancement with MEMC | Cricket Mode | Cinema Mode | AI Smart Scene & Upscale | 36W Dolby Audio Sound | Auto Volume Control | HDMI 2.1 | 1.5GHz VuOn™ Processor | 2GB RAM & 16GB Storage | VRR | ALLM | HDR Gaming | Game Mode | Game Dashboard | ActiVoice Remote Control | Apple Airplay | 2-way Bluetooth 5.3 | Dual Band 5GHz Wi-Fi | Camera Connectivity | Chromecast Built-in | Eye Comfort Mode",
+  "Included Components":
+    "2 AAA Batteries, Power Cable, Remote Control, Wall Bracket, Welcome Kit Guide",
+  "Connectivity Technology":
+    "Bluetooth, Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9, 4:3",
+  "Product Dimensions": "36.9D x 167.6W x 104.4H cm"
+}
 
-    // ⭐ Function to generate stars
-    const stars = "★".repeat(prod.rating) + "☆".repeat(5 - prod.rating);
+          },
+          {
+            title: "VU VIBE DV QLED TV(55 VIBE-DV)",
+            img: "https://mlkxmk441j4h.i.optimole.com/w:1280/h:1280/q:mauto/ig:avif/id:49b5255a19fcc18b6ea2477936919828/https://www.vmone.in/Vu-55-inch-Vibe-Series-QLED-4K-Google-TV-55VIBE24.png",
+            price: "₹600000",
+            oldPrice: "₹900000",
+            rating: 5,
+            description:
+              "Armani Gold TV with Frame Mode | 4K QLED | 144Hz Refresh Rate with 800 nits Brightness | 124W Dolby Atmos Sound with Subwoofer | Signature Remote with Bluetooth | Google TV OS | 3GB+16GB | 3 Years Warranty",
+              specifications: {
+  "Screen Size": "55 Inches",
+  "Brand": "Vu",
+  "Display Technology": "QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "4K QLED | A+ Grade Panel | 400 Nits Peaking Brightness | Dolby Vision | HDR10 & HLG | Motion Enhancement with MEMC | FILMMAKER Mode | Cricket Mode | Cinema Mode | AI Smart Scene & Upscale | 88-Watt Integrated Soundbar | Dolby Atmos | Auto Volume Control | HDMI 2.1 | 1.5GHz VuOn™ Processor | 2GB RAM & 16GB Storage | VRR | ALLM | HDR Gaming | Game Mode | Game Dashboard | ActiVoice Remote Control | Apple Airplay | 2-way Bluetooth 5.3 | 5GHz Dual Band Wi-Fi | Camera Connectivity",
+  "Included Components":
+    "TV Unit 1 U, Remote Control 1 U, Power Cord 1 U, Welcome Kit Guide 1 U, Table Mount Stand 1 U, AAA Batteries 2 U",
+  "Connectivity Technology":
+    "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9, 4:3",
+  "Product Dimensions": "27.4D x 123.4W x 76.8H cm"
+}
 
-    card.innerHTML = `
-      <div class="furniture-card" onclick="viewProduct(${JSON.stringify(prod).replace(/"/g, '&quot;')})">
+          },
+          {
+            title: "VU VIBE DV QLED TV(65 VIBE-DV)",
+            img: "https://cdn1.smartprix.com/rx-iVctiBLrk-w1200-h1200/VctiBLrk.jpg",
+            price: "₹800000",
+            oldPrice: "₹900000",
+            rating: 5,
+            description:
+              "Armani Gold TV with Frame Mode | 4K QLED | 144Hz Refresh Rate with 800 nits Brightness | 124W Dolby Atmos Sound with Subwoofer | Signature Remote with Bluetooth | Google TV OS | 3GB+16GB | 3 Years Warranty",
+              specifications: {
+  "Screen Size": "65 Inches",
+  "Brand": "Vu",
+  "Display Technology": "QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "60 Hz",
+  "Special Features":
+    "4K QLED | A+ Grade Panel | 400 Nits Peaking Brightness | Dolby Vision | HDR10 & HLG | Motion Enhancement with MEMC | FILMMAKER Mode | Cricket Mode | Cinema Mode | AI Smart Scene & Upscale | 88-Watt Integrated Soundbar | Dolby Atmos | Auto Volume Control | HDMI 2.1 | 1.5GHz VuOn™ Processor | 2GB RAM & 16GB Storage | VRR | ALLM | HDR Gaming | Game Mode | Game Dashboard | ActiVoice Remote Control | Apple Airplay | 2-way Bluetooth 5.3 | 5GHz Dual Band Wi-Fi | Camera Connectivity",
+  "Included Components":
+    "TV Unit 1 U, Remote Control 1 U, Power Cord 1 U, Welcome Kit Guide 1 U, Table Mount Stand 1 U, AAA Batteries 2 U",
+  "Connectivity Technology":
+    "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9, 4:3",
+  "Product Dimensions": "30D x 145.3W x 89.6H cm"
+}
+
+          },
+          {
+            title: "VU MASTERPRIE QLEDCE(55MASTER PIECE)",
+            img: "https://dukaan.b-cdn.net/2000x2000/webp/media/338162e7-b666-4165-8e35-ef24947c0ba2.jpg",
+            price: "₹65000",
+            oldPrice: "₹69,000",
+            rating: 3,
+            description:
+              "Armani Gold TV with Frame Mode | 4K QLED | 144Hz Refresh Rate with 800 nits Brightness | 124W Dolby Atmos Sound with Subwoofer | Signature Remote with Bluetooth | Google TV OS | 3GB+16GB | 3 Years Warranty",
+              specifications: {
+  "Style Name": "Masterpiece Frame QLED TV",
+  "Screen Size": "55 Inches",
+  "Brand": "Vu",
+  "Display Technology": "LED, QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "144 Hz",
+  "Special Features":
+    "4K Quantum Dot Technology | 144Hz (VRR), 240Hz Motion Rate | 800 Nits Peaking Brightness | 100% Color Volume | Dolby Vision, HDR10+ & HLG | Auto Backlight | Motion Enhancement | FILMMAKER Mode | Cricket Mode | Cinema Mode | AI Picture Engine | Armani Gold Aesthetics | HDMI 2.1 | Advanced Graphic Processor | 3GB RAM & 16GB Storage | VRR | ALLM | HDR Gaming | Game Mode Pro | ActiVoice Remote Control | Personalise ART Mode | Bluetooth 5.0 | Dual Band Wi-Fi",
+  "Included Components":
+    "TV Unit 1, Remote Control, Power Cord, User Manual, Table Mount Stand, VESA Wall Mount Bracket, 2 AAA Batteries",
+  "Connectivity Technology":
+    "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9, 4:3",
+  "Product Dimensions": "21.2D x 123.3W x 75.8H cm"
+}
+
+          },
+          {
+            title: "VU MASTERPRIE QLEDCE(65MASTER PIECE)",
+            img: "https://cdn1.smartprix.com/rx-irp7GzsIO-w1200-h1200/rp7GzsIO.jpg",
+            price: "₹70000",
+            oldPrice: "₹77,000",
+            rating: 3,
+            description:
+              "Armani Gold TV with Frame Mode | 4K QLED | 144Hz Refresh Rate with 800 nits Brightness | 124W Dolby Atmos Sound with Subwoofer | Signature Remote with Bluetooth | Google TV OS | 3GB+16GB | 3 Years Warranty",
+              specifications: {
+  "Style Name": "Masterpiece Frame QLED TV",
+  "Screen Size": "65 Inches",
+  "Brand": "Vu",
+  "Display Technology": "LED, QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "144 Hz",
+  "Special Features":
+    "4K Quantum Dot Technology | 144Hz (VRR), 240Hz Motion Rate | 800 Nits Peaking Brightness | 100% Color Volume | Dolby Vision, HDR10+ & HLG | Auto Backlight | Motion Enhancement | FILMMAKER Mode | Cricket Mode | Cinema Mode | AI Picture Engine | Armani Gold Aesthetics | HDMI 2.1 | Advanced Graphic Processor | 3GB RAM & 16GB Storage | VRR | ALLM | HDR Gaming | Game Mode Pro | ActiVoice Remote Control | Personalise ART Mode | Bluetooth 5.0 | Dual Band Wi-Fi",
+  "Included Components":
+    "TV Unit 1, Remote Control, Power Cord, User Manual, Table Mount Stand, VESA Wall Mount Bracket, 2 AAA Batteries",
+  "Connectivity Technology":
+    "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9, 4:3",
+  "Product Dimensions": "28.8D x 145.3W x 88H cm"
+}
+
+          },
+          {
+            title: "VU MASTERPRIE QLEDCE(75MASTER PIECE)",
+            img: "https://vutvs.com/cdn/shop/files/vu-masterpiece-frame-75.png?v=1748596390",
+            price: "₹135000",
+            oldPrice: "₹155,000",
+            rating: 3,
+            description:
+              "Armani Gold TV with Frame Mode | 4K QLED | 144Hz Refresh Rate with 800 nits Brightness | 124W Dolby Atmos Sound with Subwoofer | Signature Remote with Bluetooth | Google TV OS | 3GB+16GB | 3 Years Warranty",
+              specifications: {
+  "Style Name": "Masterpiece Frame QLED TV",
+  "Screen Size": "75 Inches",
+  "Brand": "Vu",
+  "Display Technology": "QLED",
+  "Resolution": "4K (3840 × 2160)",
+  "Refresh Rate": "144 Hz",
+  "Special Features":
+    "4K Quantum Dot Technology | 144Hz (VRR), 240Hz Motion Rate | 800 Nits Peaking Brightness | 100% Color Volume | Dolby Vision, HDR10+ & HLG | Auto Backlight | Motion Enhancement | FILMMAKER Mode | Cricket Mode | Cinema Mode | AI Picture Engine | Armani Gold Aesthetics | HDMI 2.1 | Advanced Graphic Processor | 3GB RAM & 16GB Storage | VRR | ALLM | HDR Gaming | Game Mode Pro | ActiVoice Remote Control | Personalise ART Mode | Bluetooth 5.0 | Dual Band Wi-Fi",
+  "Included Components":
+    "TV Unit 1, Remote Control, Power Cord, User Manual, Table Mount Stand, VESA Wall Mount Bracket, 2 AAA Batteries",
+  "Connectivity Technology":
+    "Ethernet, HDMI, USB, Wi-Fi",
+  "Aspect Ratio": "16:9, 4:3",
+  "Product Dimensions": "32.8D x 167.5W x 100.7H cm"
+}
+
+          },
+        ];
+
+        const productList = document.getElementById("productList");
+
+        products.forEach((prod) => {
+          const card = document.createElement("div");
+          card.className = "col-md-3 col-sm-6";
+
+          // ⭐ Function to generate stars
+          const stars = "★".repeat(prod.rating) + "☆".repeat(5 - prod.rating);
+
+          card.innerHTML = `
+      <div class="furniture-card" onclick="viewProduct(${JSON.stringify(
+        prod
+      ).replace(/"/g, "&quot;")})">
         <img src="${prod.img}" class="furniture-image" alt="${prod.title}">
         <h5 class="furniture-title">${prod.title}</h5>
         <div class="text-warning mb-2" style="font-size: 1rem;">${stars}</div>
@@ -280,14 +612,14 @@
         </div>
       </div>
     `;
-    productList.appendChild(card);
-  });
+          productList.appendChild(card);
+        });
 
-  function viewProduct(prod) {
-    localStorage.setItem("selectedProduct", JSON.stringify(prod));
-    window.location.href = "vc-details.html";
-  }
-</script>
+        function viewProduct(prod) {
+          localStorage.setItem("selectedProduct", JSON.stringify(prod));
+          window.location.href = "vc-details.html";
+        }
+      </script>
  <footer class="py-5" style="background-color: #f8f6f6; font-size: 1.05rem;">
   <div class="container">
     <div class="row gy-4">
@@ -304,14 +636,14 @@
       <!-- Quick Links -->
       <div class="col-md-3">
         <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Quick Links</h5>
-       <ul class="list-unstyled" style="line-height: 2;">
+        <ul class="list-unstyled" style="line-height: 2;">
           <li><a href="index.html" class="text-decoration-none text-dark">Home</a></li>
           <li><a href="furniture1.html" class="text-decoration-none text-dark">Furniture</a></li>
           <li><a href="sofas.html" class="text-decoration-none text-dark">Sofa Sets</a></li>
           <li><a href="wardrobes.html" class="text-decoration-none text-dark">Wardrobes</a></li>
           <li><a href="appliances.html" class="text-decoration-none text-dark">Appliances</a></li>
           <li><a href="acs.html" class="text-decoration-none text-dark">ACs</a></li>
-          <li><a href="vc-tv.html" class="text-decoration-none text-dark">vc-tv</a></li>
+          <li><a href="vc-tv.html" class="text-decoration-none text-dark">Tv</a></li>
         </ul>
       </div>
 
@@ -319,10 +651,10 @@
       <div class="col-md-3">
         <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Support</h5>
         <ul class="list-unstyled" style="line-height: 2;">
-          <li><a href="#" class="text-decoration-none text-dark">Shipping</a></li>
-          <li><a href="#" class="text-decoration-none text-dark">Returns</a></li>
-          <li><a href="#" class="text-decoration-none text-dark">Warranty</a></li>
-          <li><a href="#" class="text-decoration-none text-dark">Privacy Policy</a></li>
+          <li><a href="shipping_policy.html" class="text-decoration-none text-dark">Shipping</a></li>
+          <li><a href="return_policy.html" class="text-decoration-none text-dark">Returns</a></li>
+          <li><a href="warrenty_policy.html" class="text-decoration-none text-dark">Warranty</a></li>
+          <li><a href="privacy_policy.html" class="text-decoration-none text-dark">Privacy Policy</a></li>
         </ul>
       </div>
 
@@ -344,21 +676,19 @@
     </p>
   </div>
 </footer>
-
-</div>
+    </div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-      <script>
-    // Mobile dropdown click toggle
-    document.querySelectorAll(".dropdown-toggle").forEach((dropdown) => {
-      dropdown.addEventListener("click", function (e) {
-        if (window.innerWidth <= 991) {
-          e.preventDefault();
-          let menu = this.nextElementSibling;
-          menu.classList.toggle("show");
-        }
+    <script>
+      // Mobile dropdown click toggle
+      document.querySelectorAll(".dropdown-toggle").forEach((dropdown) => {
+        dropdown.addEventListener("click", function (e) {
+          if (window.innerWidth <= 991) {
+            e.preventDefault();
+            let menu = this.nextElementSibling;
+            menu.classList.toggle("show");
+          }
+        });
       });
-    });
-  </script>
-
-</body>
+    </script>
+  </body>
 </html>

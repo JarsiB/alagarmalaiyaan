@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alagarmalaiyaan</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* body { background-color: #f8f9fa; } */
+      .furniture-section {
+        padding: 60px 0;
+      }
+      .furniture-heading {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: #222;
+        margin-bottom: 20px;
+      }
+      .furniture-heading::after {
+        content: "";
+        display: block;
+        width: 70px;
+        height: 4px;
+        background-color: #a60000;
+        margin: 10px auto 0;
+        border-radius: 2px;
+      }
+      .furniture-card {
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        color: inherit;
+        cursor: pointer;
+        padding: 20px;
+        height: 100%;
+      }
+      .furniture-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+      }
+      .furniture-image {
+        max-width: 100%;
+        height: 250px;
+        object-fit: contain;
+      }
+      .furniture-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #333;
+        margin-top: 20px;
+        margin-bottom: 15px;
+      }
+      .furniture-price {
+        font-weight: 700;
+        color: #a60000;
+        font-size: 1.1rem;
+      }
+      .furniture-oldprice {
+        text-decoration: line-through;
+        color: #999;
+        font-size: 1rem;
+        margin-left: 10px;
+      }
+      .sale-banner {
+        position: relative;
+        border-radius: 15px;
+        overflow: hidden;
+        background: linear-gradient(
+            to bottom right,
+            rgba(255, 255, 255, 0.6),
+            rgba(220, 200, 180, 0.8)
+          ),
+          url("https://cdn.webshopapp.com/shops/256009/files/459566748/xiaomi-xiaomi-tv-a-32-inch-2025.jpg")
+            center/cover no-repeat;
+        box-shadow: 0 4px 25px rgba(0, 0, 0, 0.08);
+        color: #2d2d2d;
+        padding: 80px 60px;
+      }
+
+      .sale-banner h1 {
+        font-size: 3rem;
+        font-weight: 700;
+        color: #3a2e1f;
+      }
+
+      .sale-banner h4 {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: #403a35;
+      }
+
+      .sale-banner p {
+        font-size: 1.1rem;
+        color: #5c534c;
+      }
+
+      .btn-shop {
+        background-color: #3a2e1f;
+        color: #fff;
+        padding: 12px 30px;
+        border-radius: 5px;
+        font-weight: 600;
+        border: none;
+        transition: all 0.3s ease;
+      }
+
+      .btn-shop:hover {
+        background-color: #e63946;
+        color: #fff;
+      }
+      /* ===== Responsive Design for .sale-banner ===== */
+
+      /* For tablets and small laptops (≤ 992px) */
+      @media (max-width: 992px) {
+        .sale-banner {
+          padding: 60px 40px;
+          background-position: center;
+        }
+
+        .sale-banner h1 {
+          font-size: 2.5rem;
+        }
+
+        .sale-banner h4 {
+          font-size: 1.3rem;
+        }
+
+        .sale-banner p {
+          font-size: 1rem;
+        }
+
+        .btn-shop {
+          padding: 10px 25px;
+          font-size: 0.95rem;
+        }
+      }
+
+      /* For tablets and large phones (≤ 768px) */
+      @media (max-width: 768px) {
+        .sale-banner {
+          text-align: center;
+          padding: 50px 30px;
+        }
+
+        .sale-banner h1 {
+          font-size: 2rem;
+        }
+
+        .sale-banner h4 {
+          font-size: 1.2rem;
+        }
+
+        .sale-banner p {
+          font-size: 0.95rem;
+        }
+
+        .btn-shop {
+          width: 100%;
+          max-width: 250px;
+        }
+      }
+
+      /* For small phones (≤ 576px) */
+      @media (max-width: 576px) {
+        .sale-banner {
+          padding: 40px 20px;
+        }
+
+        .sale-banner h1 {
+          font-size: 1.7rem;
+        }
+
+        .sale-banner h4 {
+          font-size: 1.1rem;
+        }
+
+        .sale-banner p {
+          font-size: 0.9rem;
+        }
+
+        .btn-shop {
+          font-size: 0.9rem;
+          padding: 8px 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg py-3 sticky-top shadow-sm">
+      <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand" href="#">ALAGARMALAIYAAN</a>
+
+        <!-- Toggler -->
+        <button
+          class="navbar-toggler border-0"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navmenu"
+        >
+          <i class="bi bi-list fs-2"></i>
+        </button>
+
+        <!-- Nav Menu -->
+        <div class="collapse navbar-collapse" id="navmenu">
+          <ul class="navbar-nav mx-auto text-center">
+            <li class="nav-item">
+              <a href="index.html" class="nav-link">Home</a>
+            </li>
+
+            <!-- Furniture -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="furnitureMenu"
+                >Furniture</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="furniture1.html"
+                    >All Furniture</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="sofas.html">Sofa Sets</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="wardrobes.html">Wardrobes</a>
+                </li>
+                <!-- <li><a class="dropdown-item" href="tables.html">Tables</a></li> -->
+              </ul>
+            </li>
+
+            <!-- Appliances -->
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="applianceMenu"
+                >Appliances</a
+              >
+              <ul class="dropdown-menu">
+                <li>
+                  <a class="dropdown-item" href="appliances.html"
+                    >All Appliances</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item" href="acs.html">Air Conditioners</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="refrigerators.html"
+                    >Refrigerators</a
+                  >
+                </li>
+                <!-- <li><a class="dropdown-item" href="washingmachines.html">Washing Machines</a></li> -->
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a href="acs.html" class="nav-link">ACs</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="furnitureMenu"
+                >TV</a
+              >
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="vc-tv.html">VU</a></li>
+                <li><a class="dropdown-item" href="tcl.html">TCL</a></li>
+                <li><a class="dropdown-item" href="LG.html">LG</a></li>
+                <li>
+                  <a class="dropdown-item" href="samsung.html">Samsung</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="mi-tv.html">MI</a>
+                </li>
+                <!-- <li><a class="dropdown-item" href="tables.html">Tables</a></li> -->
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a href="contact.html" class="nav-link">Contact</a>
+            </li>
+          </ul>
+
+          <!-- Cart -->
+          <a
+            href="#"
+            class="text-dark position-relative ms-lg-3 mt-3 mt-lg-0 d-inline-block"
+          >
+            <i class="bi bi-cart fs-4"></i>
+            <span
+              id="cartCount"
+              class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+            >
+              0
+            </span>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid bg-white">
+      <div class="container my-5">
+        <div class="sale-banner">
+          <h1 style="text-transform: uppercase">MI Tv Collection</h1>
+          <h4 class="mt-2">best Sale</h4>
+          <!-- <p class="mt-2 mb-4">Up to 50% Off | Limited Time Offer</p> -->
+          <button class="btn-shop">SHOP NOW</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="container-fluid" style="background-color: #f8f9fa">
+      <section class="furniture-section">
+        <div class="container">
+          <h2 class="furniture-heading">MI TV Collection</h2>
+          <div class="row g-4 justify-content-center" id="productList"></div>
+        </div>
+      </section>
+
+      <script>
+        const products = [
+          {
+            title: "Xiaomi GTV A 32 inch",
+            img: "https://www.powerplanetonline.com/cdnassets/xiaomi_tv_a_32_2025_01_l.jpg",
+            price: "₹11510",
+            oldPrice: "₹24999",
+            rating: 4,
+            description:
+              "32-inch HD Ready Smart TV with vivid colors, Google TV integration, and DTS sound for an immersive small-room entertainment experience.",
+            specifications: {
+              "Screen Size": "32 Inches",
+              Brand: "XIAOMI",
+              "Display Technology": "LED",
+              Resolution: "768p",
+              "Refresh Rate": "60 Hz",
+              "Special Features":
+                "Quick Wake | Quick Mute | Quick Settings menu",
+              "Included Components":
+                "LED TV 1, Remote Control 1, User Manual 1, Stands 2, Screws 4, Batteries 2",
+              "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+              "Aspect Ratio": "1.77:1",
+              "Product Dimensions": "19.8D x 71.6W x 48.5H cm",
+            },
+          },
+          {
+            title: "Xiaomi QLED TV A Pro 32 2025",
+            img: "https://i02.appmifile.com/294_operatorx_operatorx_opx/28/04/2023/3c5ca059f73ffca6ead14facdaa593b3.png",
+            price: "₹14083",
+            oldPrice: "₹26999",
+            rating: 4,
+            description:
+              "32-inch QLED Smart TV with Quantum Dot technology, Dolby Audio, and built-in Chromecast for crystal-clear visuals and smart control.",
+            specifications: {
+              "Screen Size": "32 Inches",
+              Brand: "Xiaomi",
+              "Display Technology": "QLED",
+              Resolution: "720p",
+              "Refresh Rate": "60 Hz",
+              "Special Features": "Eye Comfort Mode",
+              "Included Components":
+                "LED TV 1, Remote Control 1, User Manual 1, Stands 2, Screws 4, AAA Batteries 2, Power Cord 1",
+              "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "19.8D x 71.6W x 46.9H cm",
+            },
+          },
+          {
+            title: "Xiaomi Smart TV A  32 2025",
+            img: "https://www.vodafone.es/c/tienda/tol/img/1500291021201/zoom-canto-660-Xiaomi-TV-A-2025-32/",
+            price: "₹12469",
+            oldPrice: "₹25,999",
+            rating: 4,
+            description:
+              "32-inch Smart LED TV featuring HD Ready display, Android TV OS, Google Assistant, and smooth performance for daily entertainment.",
+            specifications: {
+              "Screen Size": "32 Inches",
+              Brand: "Xiaomi",
+              "Display Technology": "LED",
+              Resolution: "720p",
+              "Refresh Rate": "60 Hz",
+              "Special Features": "Eye Comfort Mode",
+              "Included Components":
+                "LED TV 1, Remote Control 1, Stands 2, Screws 4, AAA Batteries 2, Power Cord 1",
+              "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "19.8D x 71.6W x 46.9H cm",
+            },
+          },
+          {
+            title: "Xiaomi Smart TV A  43 FHD 2025",
+            img: "https://i02.appmifile.com/40_item_id/29/08/2024/b856acfcb962b5e481a7484c9c0f8ea3.png?thumb=1&w=500&q=85",
+            price: "₹19002",
+            oldPrice: "₹28,999",
+            rating: 4,
+            description:
+              "43-inch Full HD Smart TV with vivid picture quality, stereo speakers, and built-in Google TV for easy access to your favorite apps.",
+            specifications: {
+              "Screen Size": "43 Inches",
+              Brand: "Xiaomi",
+              "Display Technology": "LCD",
+              Resolution: "1080i",
+              "Refresh Rate": "60 Hz",
+              "Special Features": "Miracast",
+              "Included Components":
+                "User Manual 1, Warranty Card 1, Stand Components 2",
+              "Connectivity Technology": "Bluetooth",
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "6D x 81.2W x 55.1H cm",
+            },
+          },
+
+          {
+            title: "Xiaomi Smart TV A  Series 43(108cm)",
+            img: "https://i03.appmifile.com/986_item_in/07/05/2025/d78a66fa0d7939e8880ca05bc4a22516.png?thumb=1&w=500&q=85",
+            price: "₹19269",
+            oldPrice: "₹36,999",
+            rating: 4,
+            description:
+              "43-inch Smart LED TV with Full HD resolution, vibrant display, dual-band Wi-Fi, and PatchWall+ for personalized streaming content.",
+            specifications: {
+              "Screen Size": "43 Inches",
+              Brand: "Xiaomi",
+              "Display Technology": "LED",
+              Resolution: "1080p",
+              "Refresh Rate": "60 Hz",
+              "Special Features": "Eye Comfort Mode",
+              "Included Components":
+                "LED TV 1, Remote Control 1, Stands 2, Screws 4, AAA Batteries 2, Power Cord 1",
+              "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "21D x 95.5W x 60H cm",
+            },
+          },
+          //
+          {
+            title: "Xiaomi 4K TV X  43  2025",
+            img: "https://i01.appmifile.com/webfile/globalimg/products/pc/mi-tv-4x-43-new/bg_tv_0321.png",
+            price: "₹23472",
+            oldPrice: "₹42999",
+            rating: 5,
+            description:
+              "43-inch 4K Ultra HD Smart TV with Dolby Vision, HDR10, 30W Dolby Audio speakers, and bezel-less design for cinematic viewing.",
+            specifications: {
+              "Screen Size": "43 Inches",
+              Brand: "Xiaomi",
+              "Display Technology": "LED",
+              Resolution: "4K",
+              "Refresh Rate": "60 Hz",
+              "Special Features": "Filmmaker Mode, MEMC, Eye Comfort Mode",
+              "Included Components":
+                "LED TV 1, Remote Control 1, Stands 2, Screws 4, AAA Batteries 2, Power Cord 1",
+              "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "21.1D x 95.7W x 59.9H cm",
+            },
+          },
+          {
+            title: "Xiaomi X  43  GTV 2024",
+            img: "https://m.media-amazon.com/images/I/81UrmQEhSuL._SL1500_.jpg",
+            price: "₹20773",
+            oldPrice: "₹42999",
+            rating: 5,
+            description:
+              "43-inch 4K Google TV featuring vivid color accuracy, powerful surround sound, and seamless voice control for a premium experience.",
+            specifications: {
+              "Screen Size": "43 Inches",
+              Brand: "Xiaomi",
+              "Display Technology": "LED",
+              Resolution: "4K",
+              "Refresh Rate": "60 Hz",
+              "Special Features": "Filmmaker Mode, MEMC, Eye Comfort Mode",
+              "Included Components":
+                "LED TV 1, Remote Control 1, Stands 2, Screws 4, AAA Batteries 2, Power Cord 1",
+              "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "21.1D x 95.7W x 59.9H cm",
+            },
+          },
+          {
+            title: "Xiaomi QLED TV X Pro 43 2025",
+            img: "https://xiaomidanang.vn/upload/sanpham/tivi-xiaomi-a-pro-43-2025-4k-qled-(2)-1822.png",
+            price: "₹26388",
+            oldPrice: "₹49999",
+            rating: 3,
+            description:
+              "43-inch 4K QLED TV with Quantum Dot display, Dolby Vision IQ, 40W Dolby Atmos audio, and Google TV OS for a premium smart experience.",
+            specifications: {
+              "Screen Size": "43 Inches",
+              Brand: "MI",
+              "Display Technology": "QLED",
+              Resolution: "4K",
+              "Refresh Rate": "60 Hz",
+              "Special Features": "Flat",
+              "Included Components":
+                "LED TV 1, Table Stand Base 2, Remote Control 1, AC Power Cord 1, AAA Batteries 2",
+              "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "8.1D x 95.7W x 56.2H cm",
+            },
+          },
+          {
+            title: "Xiaomi Smart TV X Pro Series 43(108cm)",
+            img: "https://m.media-amazon.com/images/I/71HI+VF6ZXL._SL1500_.jpg",
+            price: "₹24753",
+            oldPrice: "₹49999",
+            rating: 3,
+            description:
+              "43-inch 4K HDR Smart TV with QLED panel, built-in far-field mics, Dolby Vision, and slim metallic design offering stunning clarity.",
+            specifications: {
+              "Screen Size": "43 Inches",
+              Brand: "MI",
+              "Display Technology": "QLED",
+              Resolution: "4K",
+              "Refresh Rate": "60 Hz",
+              "Special Features": "Flat",
+              "Included Components":
+                "LED TV 1, Table Stand Base 2, Remote Control 1, AC Power Cord 1, AAA Batteries 2",
+              "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "8.1D x 95.7W x 56.2H cm",
+            },
+          },
+          {
+            title: "Xiaomi X PRO QLED 43",
+            img: "https://i.gadgets360cdn.com/products/large/Xiaomi-X-Pro-QLED-DB-709x800-1724766004.jpg",
+            price: "₹24753",
+            oldPrice: "₹50999",
+            rating: 3,
+            description:
+              "43-inch QLED 4K Smart TV with 120Hz refresh rate, Dolby Vision, HDR10+, and theatre-grade sound powered by Dolby Atmos technology.",
+            specifications: {
+              "Screen Size": "43 Inches",
+              Brand: "MI",
+              "Display Technology": "QLED",
+              Resolution: "4K",
+              "Refresh Rate": "60 Hz",
+              "Special Features": "Flat",
+              "Included Components":
+                "1 LED TV, 2 Table Stand Base, 1 Remote Control, 1 AC Power Cord, 2 AAA Batteries",
+              "Connectivity Technology": "Ethernet, HDMI, USB, Wi-Fi",
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "8.1D x 95.7W x 56.2H cm",
+            },
+          },
+          // 5
+          {
+            title: "Xiaomi X 50 GTV  2024",
+            img: "https://rukminim2.flixcart.com/image/480/640/xif0q/television/0/8/t/-original-imahdptcyumh3byx.jpeg?q=90",
+            price: "₹25966",
+            oldPrice: "₹49999",
+            rating: 5,
+            description:
+              "50-inch 4K Ultra HD Smart TV with Dolby Vision, HDR10, 30W Dolby Audio speakers, and bezel-less design for cinematic viewing.",
+            specifications: {
+              "Screen Size": "50 Inches",
+              Brand: "Xiaomi",
+              "Display Technology": "LED",
+              Resolution: "4K",
+              "Refresh Rate": "60 Hz",
+              "Special Feature": "Flat",
+              "Included Components": [
+                "1 LED TV",
+                "2 Table Stand Base",
+                "1 Remote Control",
+                "1 AC Power Cord",
+                "2 AAA Battery",
+              ],
+              "Connectivity Technology": ["Ethernet", "HDMI", "USB", "Wi-Fi"],
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "8D x 111.1W x 65H Centimeters",
+            },
+          },
+          {
+            title: "Xiaomi 4K TV X 55 2025",
+            img: "https://sathya.in/media/99270/catalog/XIAOMI%20by%20Mi%20X%20Series%20138%20cm5.jpg",
+            price: "₹32861",
+            oldPrice: "₹54999",
+            rating: 5,
+            description:
+              "55-inch 4K Google TV featuring vivid color accuracy, powerful surround sound, and seamless voice control for a premium experience.",
+            specifications: {
+              "Screen Size": "55 Inches",
+              Brand: "Xiaomi",
+              "Display Technology": "LED",
+              Resolution: "4K",
+              "Refresh Rate": "60 & DLG 120 Hz",
+              "Special Feature": ["Filmmaker Mode", "MEMC", "Eye Comfort Mode"],
+              "Included Components": [
+                "1 LED TV",
+                "1 Remote Control",
+                "2 Stands Unit",
+                "4 Screws",
+                "2 x AAA batteries",
+                "1 Power Cord",
+              ],
+              "Connectivity Technology": ["Ethernet", "HDMI", "USB", "Wi-Fi"],
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "31.2D x 122.6W x 77H Centimeters",
+            },
+          },
+
+          {
+            title: "Xiaomi X 55 GTV 2024",
+            img: "https://rukminim2.flixcart.com/image/480/640/xif0q/television/0/8/t/-original-imahdptcyumh3byx.jpeg?q=90",
+            price: "₹32025",
+            oldPrice: "₹55999",
+            rating: 3,
+            description:
+              "55-inch 4K QLED TV with Quantum Dot display, Dolby Vision IQ, 40W Dolby Atmos audio, and Google TV OS for a premium smart experience.",
+            specifications: {
+              "Screen Size": "55 Inches",
+              Brand: "Xiaomi",
+              "Display Technology": "LED",
+              Resolution: "4K",
+              "Refresh Rate": "60 Hz",
+              "Special Feature": "Flat",
+              "Included Components": [
+                "1 LED TV",
+                "2 Table Stand Base",
+                "1 Remote Control",
+                "1 AC Power Cord",
+                "2 AAA Battery",
+              ],
+              "Connectivity Technology": ["Ethernet", "HDMI", "USB", "Wi-Fi"],
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "8.2D x 122.6W x 71.5H Centimeters",
+            },
+          },
+          {
+            title: "Xiaomi Smart TV X Pro Series 50(125cm)",
+            img: "https://m.media-amazon.com/images/I/81UT46-gwRL._SL1500_.jpg",
+            price: "₹28168",
+            oldPrice: "₹59999",
+            rating: 3,
+            description:
+              "50-inch 4K HDR Smart TV with QLED panel, built-in far-field mics, Dolby Vision, and slim metallic design offering stunning clarity.",
+            specifications: {
+              "Screen Size": "50 Inches",
+              Brand: "Xiaomi",
+              "Display Technology": "LED",
+              Resolution: "4K",
+              "Refresh Rate": "60 Hz",
+              "Special Feature":
+                "4K Dolby Vision IQ | Far-field mic | Hey Google | Google TV | HDR10+ | HDR 10 | HLG | Wide Color Gamut | Supported Applications: PatchWall, Netflix, Amazon Prime Video, Disney+ Hotstar, Miracast, Media player, Gallery, TV Manager, User Manual, Live TV, YouTube, YouTube Music, Play Store",
+              "Included Components": [
+                "1 LED TV",
+                "2 Table Stand Base along with screws",
+                "1 Remote Control",
+              ],
+              "Connectivity Technology": ["AV", "Ethernet", "USB", "Wi-Fi"],
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "26.3D x 111.6W x 70H Centimeters",
+            },
+          },
+          {
+            title: "Xiaomi QLED TV X PRO 55 2025",
+            img: "https://www.cayroshop.com/_next/image?url=https://d38zpow4716gp5.cloudfront.net/cayroshop/processed/rembg/174291ac-830d-43d2-8a32-f919dc7814f2.webp&w=1080&q=75",
+            price: "₹36573",
+            oldPrice: "₹69,999",
+            rating: 3,
+            description:
+              "55-inch QLED 4K Smart TV with 120Hz refresh rate, Dolby Vision, HDR10+, and theatre-grade sound powered by Dolby Atmos technology.",
+            specifications: {
+              "Screen Size": "55 Inches",
+              Brand: "Xiaomi",
+              Resolution: "4K",
+              "Refresh Rate": "60 Hz",
+              "Special Feature":
+                "4K Dolby Vision IQ | Far-field mic | Hey Google | Google TV | HDR10+ | HDR 10 | HLG | Wide Color Gamut | Supported Applications: PatchWall, Netflix, Amazon Prime Video, Disney+ Hotstar, Miracast, Media player, Gallery, TV Manager, User Manual, Live TV, YouTube, YouTube Music, Play Store",
+              "Included Components": [
+                "1 LED TV",
+                "2 Table Stand Base along with screws",
+                "1 Remote Control",
+              ],
+              "Connectivity Technology": ["AV", "Ethernet", "USB", "Wi-Fi"],
+              "Aspect Ratio": "16:9",
+              "Product Dimensions": "26.3D x 123W x 76.6H Centimeters",
+              "Supported Internet Services": [
+                "Amazon Prime Video",
+                "Disney+ Hotstar",
+                "Gallery",
+                "Live TV",
+                "Media player",
+                "Miracast",
+                "Netflix",
+                "PatchWall",
+                "Play Store",
+                "TV Manager",
+                "User Manual",
+                "YouTube",
+                "YouTube Music",
+              ],
+            },
+          },
+        ];
+
+        const productList = document.getElementById("productList");
+
+        products.forEach((prod) => {
+          const card = document.createElement("div");
+          card.className = "col-md-3 col-sm-6";
+
+          // ⭐ Function to generate stars
+          const stars = "★".repeat(prod.rating) + "☆".repeat(5 - prod.rating);
+
+          card.innerHTML = `
+      <div class="furniture-card" onclick="viewProduct(${JSON.stringify(
+        prod
+      ).replace(/"/g, "&quot;")})">
+        <img src="${prod.img}" class="furniture-image" alt="${prod.title}">
+        <h5 class="furniture-title">${prod.title}</h5>
+        <div class="text-warning mb-2" style="font-size: 1rem;">${stars}</div>
+        <div>
+          <span class="furniture-price">${prod.price}</span>
+          <span class="furniture-oldprice">${prod.oldPrice}</span>
+        </div>
+      </div>
+    `;
+          productList.appendChild(card);
+        });
+
+        function viewProduct(prod) {
+          localStorage.setItem("selectedProduct", JSON.stringify(prod));
+          window.location.href = "mi-details.html";
+        }
+      </script>
+   <footer class="py-5" style="background-color: #f8f6f6; font-size: 1.05rem;">
+  <div class="container">
+    <div class="row gy-4">
+      <!-- About Section -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">
+            <span style="color: #e63946;"> ALAGARMALAIYAAN</span>
+        </h5>
+        <p class="text-muted mb-0" style="line-height: 1.7;">
+          Premium home furniture, wardrobes, and appliances designed for modern living and ultimate comfort.
+        </p>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Quick Links</h5>
+        <ul class="list-unstyled" style="line-height: 2;">
+          <li><a href="index.html" class="text-decoration-none text-dark">Home</a></li>
+          <li><a href="furniture1.html" class="text-decoration-none text-dark">Furniture</a></li>
+          <li><a href="sofas.html" class="text-decoration-none text-dark">Sofa Sets</a></li>
+          <li><a href="wardrobes.html" class="text-decoration-none text-dark">Wardrobes</a></li>
+          <li><a href="appliances.html" class="text-decoration-none text-dark">Appliances</a></li>
+          <li><a href="acs.html" class="text-decoration-none text-dark">ACs</a></li>
+          <li><a href="vc-tv.html" class="text-decoration-none text-dark">Tv</a></li>
+        </ul>
+      </div>
+
+      <!-- Support -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Support</h5>
+        <ul class="list-unstyled" style="line-height: 2;">
+          <li><a href="shipping_policy.html" class="text-decoration-none text-dark">Shipping</a></li>
+          <li><a href="return_policy.html" class="text-decoration-none text-dark">Returns</a></li>
+          <li><a href="warrenty_policy.html" class="text-decoration-none text-dark">Warranty</a></li>
+          <li><a href="privacy_policy.html" class="text-decoration-none text-dark">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Contact -->
+      <div class="col-md-3">
+        <h5 class="fw-bold mb-3" style="color: black; font-size: 1.25rem;">Contact</h5>
+        <p class="mb-1 text-muted" style="font-size: 1rem;">Email: www.alagarmalaiyaan.com</p>
+        <div>
+          <a href="#" class="text-dark me-3 fs-4"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-dark me-3 fs-4"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-dark fs-4"><i class="bi bi-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-4" />
+    <p class="text-center text-muted mb-0" style="font-size: 0.95rem;">
+      © 2025 ALAGARMALAIYAAN . All rights reserved.
+    </p>
+  </div>
+</footer>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Mobile dropdown click toggle
+      document.querySelectorAll(".dropdown-toggle").forEach((dropdown) => {
+        dropdown.addEventListener("click", function (e) {
+          if (window.innerWidth <= 991) {
+            e.preventDefault();
+            let menu = this.nextElementSibling;
+            menu.classList.toggle("show");
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
